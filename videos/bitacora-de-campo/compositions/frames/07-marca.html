@@ -91,7 +91,6 @@
   }
   #root .lockup-title .word {
     display: inline-block;
-    opacity: 0;
   }
   #root .lockup-title .word + .word { margin-left: 0.32em; }
 
@@ -105,7 +104,6 @@
   }
   #root .lockup-subtitle .word {
     display: inline-block;
-    opacity: 0;
   }
   #root .lockup-subtitle .word + .word { margin-left: 0.3em; }
 </style>
@@ -143,19 +141,18 @@
 
   // Scene 1 (0.0-2.0s): the real lockup settles in dead-center — a clean
   // fade + scale power3 settle stands in for "assemble" (it's a real raster mark).
-  gsap.set(logoWrap, { opacity: 0, scale: 0.86, transformOrigin: '50% 50%' });
   tl.fromTo(
     logoWrap,
     { opacity: 0, scale: 0.86 },
-    { opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out' },
+    { opacity: 1, scale: 1, transformOrigin: '50% 50%', duration: 0.85, ease: 'power3.out' },
     0.12
   );
 
   // Scene 2 (2.0-4.0s): "Bitácora de Campo" per-word stagger beneath the logo,
   // landing on the VO's "Bitácora de Campo" cue.
-  gsap.set(titleWords, { opacity: 0, y: 18 });
-  tl.to(
+  tl.fromTo(
     titleWords,
+    { opacity: 0, y: 18 },
     { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.14 },
     2.0
   );
@@ -163,9 +160,9 @@
   // Scene 3 (4.0-5.376s): mono subtitle staggers in last as the VO closes
   // "componente de estaciones de reciclaje"; the full lockup then holds —
   // the video's final read.
-  gsap.set(subtitleWords, { opacity: 0, y: 12 });
-  tl.to(
+  tl.fromTo(
     subtitleWords,
+    { opacity: 0, y: 12 },
     { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.06 },
     4.0
   );

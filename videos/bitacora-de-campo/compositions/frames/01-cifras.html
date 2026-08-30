@@ -1,38 +1,274 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1920, height=1080" />
-<link rel="stylesheet" href="../../vendor/fonts.css" />
-<script src="../../vendor/gsap.min.js"></script>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
-  body { font-family:'Inter', sans-serif; color:#172B2F; }
-  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.16em; text-transform:uppercase; }
-  .num { font-family:'Fraunces', serif; font-weight:600; line-height:0.9; color:#172B2F; }
-  .accent { color:#168FC5; }
-</style>
-</head>
-<body>
-<div id="root" data-composition-id="cifras" data-start="0" data-duration="5" data-width="1920" data-height="1080"
-     style="position:relative; width:1920px; height:1080px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;">
+<template>
+<div id="root" data-composition-id="01-cifras" data-start="0" data-duration="3.947" data-width="1920" data-height="1080">
+  <style>
+    @font-face {
+      font-family: "Inter";
+      font-weight: 400;
+      font-style: normal;
+      src: url(assets/fonts/inter-latin-ext-400-normal.woff2) format("woff2");
+    }
+    @font-face {
+      font-family: "Fraunces";
+      font-weight: 600;
+      font-style: normal;
+      src: url(assets/fonts/fraunces-latin-ext-600-normal.woff2) format("woff2");
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      font-weight: 400;
+      font-style: normal;
+      src: url(assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2) format("woff2");
+    }
 
-  <div class="num" style="font-size:340px;">53</div>
-  <div class="mono" style="font-size:26px; color:#526568;">puntos relevados</div>
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
 
-  <div class="num accent" style="font-size:180px; margin-top:40px;">3</div>
-  <div class="mono" style="font-size:26px; color:#526568;">departamentos</div>
+    #root .clip { position: absolute; inset: 0; }
 
-  <div class="mono" style="position:absolute; bottom:90px; font-size:22px; color:#168FC5;">
-    &mdash; una costa por cuidar &mdash;
+    /* ---- background: paper + permanent graph grid + cobalt hairlines ---- */
+    .cifras01-bg {
+      background-color: #F7F8F6;
+      background-image:
+        linear-gradient(90deg, rgba(22, 143, 197, 0.10) 1px, transparent 1px),
+        linear-gradient(rgba(22, 143, 197, 0.10) 1px, transparent 1px);
+      background-size: 38.4px 38.4px;
+    }
+    .cifras01-hairline {
+      position: absolute;
+      left: 76.8px;
+      right: 76.8px;
+      height: 2.3px;
+      background: #172B2F;
+    }
+    .cifras01-hairline--top { top: 57.6px; }
+    .cifras01-hairline--bottom { bottom: 57.6px; }
+
+    /* ---- content ---- */
+    .cifras01-content { }
+
+    .cifras01-hero-group {
+      position: absolute;
+      top: 230px;
+      left: 0;
+      width: 1920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cifras01-counter-wrap-primary {
+      width: 460px;
+      display: flex;
+      justify-content: center;
+    }
+    .cifras01-stat-primary {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      font-size: 240px;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      color: #172B2F;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      transform-origin: center center;
+    }
+    .cifras01-label-primary {
+      margin-top: 20px;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(23, 43, 47, 0.62);
+      opacity: 0;
+    }
+
+    .cifras01-stat-secondary-group {
+      position: absolute;
+      top: 500px;
+      left: 1040px;
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cifras01-counter-wrap-secondary {
+      width: 200px;
+      display: flex;
+      justify-content: center;
+    }
+    .cifras01-stat-secondary {
+      font-family: "Fraunces", serif;
+      font-weight: 600;
+      font-size: 84px;
+      line-height: 0.9;
+      letter-spacing: -0.015em;
+      color: #168FC5;
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      transform-origin: center center;
+      opacity: 0;
+    }
+    .cifras01-label-secondary {
+      margin-top: 12px;
+      font-family: "Inter", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(23, 43, 47, 0.62);
+      opacity: 0;
+    }
+
+    .cifras01-closing {
+      position: absolute;
+      top: 726px;
+      left: 0;
+      width: 1920px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 400;
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      color: #168FC5;
+    }
+    .cifras01-word {
+      display: inline-block;
+      margin: 0 0.35em;
+      opacity: 0;
+    }
+  </style>
+
+  <div class="clip cifras01-bg" data-start="0" data-duration="3.947" data-track-index="0">
+    <div class="cifras01-hairline cifras01-hairline--top"></div>
+    <div class="cifras01-hairline cifras01-hairline--bottom"></div>
   </div>
-</div>
 
-<script>
-  window.__timelines = window.__timelines || {};
-  const tl = gsap.timeline({ paused: true });
-  window.__timelines["cifras"] = tl;
-</script>
-</body>
-</html>
+  <div class="clip cifras01-content" data-start="0" data-duration="3.947" data-track-index="1">
+    <div class="cifras01-hero-group" id="cifras01-hero-group">
+      <div class="cifras01-counter-wrap-primary">
+        <span class="cifras01-stat-primary" id="cifras01-stat-primary">0</span>
+      </div>
+      <div class="cifras01-label-primary" id="cifras01-label-primary">puntos relevados</div>
+    </div>
+
+    <div class="cifras01-stat-secondary-group">
+      <div class="cifras01-counter-wrap-secondary">
+        <span class="cifras01-stat-secondary" id="cifras01-stat-secondary">0</span>
+      </div>
+      <div class="cifras01-label-secondary" id="cifras01-label-secondary">departamentos</div>
+    </div>
+
+    <div class="cifras01-closing">
+      <span class="cifras01-word">&mdash;</span>
+      <span class="cifras01-word">una</span>
+      <span class="cifras01-word">costa</span>
+      <span class="cifras01-word">por</span>
+      <span class="cifras01-word">cuidar</span>
+      <span class="cifras01-word">&mdash;</span>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script>
+    (function () {
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines["01-cifras"] = tl;
+
+      var END_SIZE_1 = 240;
+      var START_SIZE_1 = 120;
+      var START_SCALE_1 = START_SIZE_1 / END_SIZE_1;
+
+      var END_SIZE_2 = 84;
+      var START_SIZE_2 = 42;
+      var START_SCALE_2 = START_SIZE_2 / END_SIZE_2;
+
+      var primaryEl = document.getElementById("cifras01-stat-primary");
+      var secondaryEl = document.getElementById("cifras01-stat-secondary");
+      var heroGroup = document.getElementById("cifras01-hero-group");
+
+      // ---- Scene 1 (0.0 - ~1.9s): "53" counts up with dynamic scale ----
+      var COUNT_DUR_1 = 1.3;
+      var state1 = { value: 0 };
+
+      tl.fromTo(
+        primaryEl,
+        { scale: START_SCALE_1 },
+        { scale: 1, duration: COUNT_DUR_1, ease: "power3.out" },
+        0
+      );
+      tl.to(
+        state1,
+        {
+          value: 53,
+          duration: COUNT_DUR_1,
+          ease: "power3.out",
+          onUpdate: function () {
+            primaryEl.textContent = Math.round(state1.value).toLocaleString();
+          },
+        },
+        0
+      );
+
+      // Label fades in once the number lands.
+      tl.fromTo(
+        "#cifras01-label-primary",
+        { opacity: 0, y: 12 },
+        { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" },
+        COUNT_DUR_1
+      );
+
+      // ---- Scene 2 (~1.9 - 3.0s): "3" drops in, "53" settles up ----
+      var SCENE2_START = 1.894;
+      var COUNT_DUR_2 = 0.7;
+      var state2 = { value: 0 };
+
+      tl.to(
+        heroGroup,
+        { y: -50, duration: 0.4, ease: "power2.out" },
+        SCENE2_START
+      );
+
+      tl.fromTo(
+        secondaryEl,
+        { scale: START_SCALE_2, y: -40, opacity: 0 },
+        { scale: 1, y: 0, opacity: 1, duration: COUNT_DUR_2, ease: "power3.out" },
+        SCENE2_START
+      );
+      tl.to(
+        state2,
+        {
+          value: 3,
+          duration: COUNT_DUR_2,
+          ease: "power3.out",
+          onUpdate: function () {
+            secondaryEl.textContent = Math.round(state2.value).toLocaleString();
+          },
+        },
+        SCENE2_START
+      );
+
+      tl.fromTo(
+        "#cifras01-label-secondary",
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
+        SCENE2_START + COUNT_DUR_2
+      );
+
+      // ---- Scene 3 (~3.0 - 3.947s): closing mono line, per-word stagger ----
+      var SCENE3_START = 3.0;
+      tl.fromTo(
+        ".cifras01-word",
+        { opacity: 0, x: -10 },
+        { opacity: 1, x: 0, duration: 0.35, ease: "power2.out", stagger: 0.07 },
+        SCENE3_START
+      );
+    })();
+  </script>
+</div>
+</template>
