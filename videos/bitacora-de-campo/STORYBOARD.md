@@ -1,6 +1,6 @@
 ---
 format: 1920x1080
-duration: 45s
+duration: 36s
 message: "Cada visita de campo se convierte en un punto del mapa: 53 sitios costeros bajo seguimiento sistemático."
 arc: Hook (stat) → Message → Before (pain) → Bridge (map) → Proof (proposals) → Benefit (coverage) → Brand/CTA
 audience: equipos de gestión costera y stakeholders de conservación
@@ -23,7 +23,7 @@ music: none
 - voiceover: "Cincuenta y tres puntos. Tres departamentos. Una costa por cuidar."
 - duration: 3.947s
 - transition_in: cut
-- status: built
+- status: animated
 - src: compositions/frames/01-cifras.html
 - type: hook
 - persuasion: Statistical proof
@@ -45,7 +45,7 @@ keyMessage: This is a big, real, systematic survey — not a mockup.
 - voiceover: "Bitácora de Campo: cada visita se convierte en un punto del mapa."
 - duration: 3.733s
 - transition_in: zoom-through
-- status: built
+- status: animated
 - src: compositions/frames/02-titulo.html
 - type: product_intro
 - persuasion: Future pacing
@@ -66,7 +66,7 @@ keyMessage: The product's promise, stated once, plainly.
 - voiceover: "Antes: coordenadas sueltas. Fotos sin ordenar. Tres jornadas de campo, sin cruzar entre sí."
 - duration: 5.269s
 - transition_in: crossfade
-- status: built
+- status: animated
 - src: compositions/frames/03-antes.html
 - type: pain_point
 - persuasion: Negative contrast
@@ -89,7 +89,7 @@ keyMessage: Field data used to live in disconnected pieces.
 - voiceover: "Ahora, cada coordenada tomada en campo aparece en un mapa — el color marca la zona de playa."
 - duration: 5.376s
 - transition_in: zoom-through
-- status: built
+- status: animated
 - src: compositions/frames/04-mapa.html
 - type: feature_showcase
 - persuasion: Show-don't-tell proof
@@ -112,7 +112,7 @@ keyMessage: Every field point is now geolocated and zone-coded.
 - voiceover: "Fotografía del sitio. Mapa de ubicación. Zona de influencia. Cincuenta y tres propuestas, con evidencia real de campo."
 - duration: 7.211s
 - transition_in: push-slide LEFT
-- status: built
+- status: animated
 - src: compositions/frames/05-evidencia.html
 - type: feature_showcase
 - persuasion: Show-don't-tell proof
@@ -133,7 +133,7 @@ keyMessage: Every proposed site carries real, traceable field evidence.
 - voiceover: "Diez playas. Tres departamentos. Cincuenta y dos de cincuenta y tres puntos ya relevados."
 - duration: 5.44s
 - transition_in: crossfade
-- status: built
+- status: animated
 - src: compositions/frames/06-cobertura.html
 - type: benefit_highlight
 - persuasion: Rule of three
@@ -155,7 +155,7 @@ keyMessage: Coverage is broad and almost done.
 - voiceover: "Autoridad Salvadoreña del Agua. Bitácora de Campo, componente de estaciones de reciclaje."
 - duration: 5.376s
 - transition_in: zoom-through
-- status: built
+- status: animated
 - src: compositions/frames/07-marca.html
 - type: branding
 - persuasion: Authority by association
