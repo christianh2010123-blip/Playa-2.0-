@@ -1,46 +1,291 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1920, height=1080" />
-<link rel="stylesheet" href="../../vendor/fonts.css" />
-<script src="../../vendor/gsap.min.js"></script>
+<template data-composition-id="04-mapa">
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
-  body { font-family:'Inter', sans-serif; color:#172B2F; }
-  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.14em; text-transform:uppercase; }
-  .display { font-family:'Fraunces', serif; font-weight:600; }
-  .map-wire { position:absolute; border:2px dashed #168FC5; background:rgba(22,143,197,0.05); }
-  .pin { position:absolute; width:18px; height:18px; border-radius:50%; }
+  #root {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    container-type: size;
+    font-family: 'Inter', sans-serif;
+    color: #172B2F;
+  }
+
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-italic.woff2') format('woff2');
+    font-weight: 600;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/inter-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  #root .clip { position: absolute; inset: 0; }
+
+  /* ---- full-bleed ground: paper + permanent graph-paper grid + hairlines ---- */
+  #root .ground {
+    background-color: #F7F8F6;
+    background-image: linear-gradient(rgba(22,143,197,0.10) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(22,143,197,0.10) 1px, transparent 1px);
+    background-size: 2cqw 2cqw, 2cqw 2cqw;
+  }
+  #root .hairline {
+    position: absolute;
+    left: 4cqw;
+    right: 4cqw;
+    height: 0.12cqw;
+    background: #172B2F;
+  }
+  #root .hairline--top { top: 3cqw; }
+  #root .hairline--bottom { bottom: 3cqw; }
+
+  /* ---- header: eyebrow + headline, top-left ---- */
+  #root .mapa-header {
+    position: absolute;
+    top: 64px;
+    left: 77px;
+    max-width: 780px;
+  }
+  #root .mapa-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #168FC5;
+  }
+  #root .mapa-eyebrow .word { display: inline-block; opacity: 0; }
+  #root .mapa-eyebrow .word + .word { margin-left: 0.4em; }
+
+  #root .mapa-headline {
+    margin-top: 18px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 4.6cqw;
+    line-height: 0.95;
+    color: #172B2F;
+  }
+  #root .mapa-headline .word { display: inline-block; opacity: 0; }
+  #root .mapa-headline .word + .word { margin-left: 0.26em; }
+
+  /* ---- map viewport: the camera-journeyed world ---- */
+  #root .mapa-viewport {
+    position: absolute;
+    top: 300px;
+    left: 77px;
+    width: 1766px;
+    height: 560px;
+    overflow: hidden;
+  }
+  #root .mapa-world {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+  #root .mapa-coast-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #root .mapa-coast-land { fill: #D8C9A3; fill-opacity: 0.14; stroke: none; }
+  #root .mapa-coast-line {
+    fill: none;
+    stroke: #168FC5;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #root .mapa-pin-wrap {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+  #root .mapa-pin {
+    width: 100%;
+    height: 100%;
+    background: var(--pin-color, #168FC5);
+    box-shadow: 0 0 0 3px #F7F8F6;
+    opacity: 0;
+  }
+
+  /* ---- zone legend, bottom row (stays inside the caption keep-out) ---- */
+  #root .mapa-legend {
+    position: absolute;
+    top: 870px;
+    left: 77px;
+    display: flex;
+    gap: 56px;
+  }
+  #root .mapa-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+  }
+  #root .mapa-swatch {
+    width: 13px;
+    height: 13px;
+    background: var(--pin-color, #168FC5);
+    box-shadow: 0 0 0 2px #F7F8F6;
+    flex: none;
+  }
+  #root .mapa-legend-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #172B2F;
+    white-space: nowrap;
+  }
 </style>
-</head>
-<body>
-<div id="root" data-composition-id="mapa" data-start="0" data-duration="8" data-width="1920" data-height="1080"
-     style="position:relative; width:1920px; height:1080px;">
 
-  <div class="mono" style="position:absolute; top:64px; left:120px; font-size:24px; color:#168FC5;">mapa georreferenciado</div>
-  <div class="display" style="position:absolute; top:100px; left:120px; font-size:52px; max-width:1000px;">Cada coordenada, en su lugar</div>
+<div id="root" data-composition-id="04-mapa">
+  <div class="clip ground" data-start="0" data-duration="5.376" data-track-index="0"></div>
+  <div class="clip hairline hairline--top" data-start="0" data-duration="5.376" data-track-index="0"></div>
+  <div class="clip hairline hairline--bottom" data-start="0" data-duration="5.376" data-track-index="0"></div>
 
-  <div class="map-wire" style="top:260px; left:260px; width:1400px; height:640px;"></div>
+  <div class="clip" data-start="0" data-duration="5.376" data-track-index="1">
+    <div class="mapa-header">
+      <div class="mapa-eyebrow" id="mapa-eyebrow">
+        <span class="word">MAPA</span><span class="word">GEORREFERENCIADO</span>
+      </div>
+      <div class="mapa-headline" id="mapa-headline">
+        <span class="word">Cada</span><span class="word">coordenada,</span><span class="word">en</span><span class="word">su</span><span class="word">lugar</span>
+      </div>
+    </div>
+  </div>
 
-  <div class="pin" style="top:320px; left:420px; background:#168FC5;"></div>
-  <div class="pin" style="top:420px; left:520px; background:#168FC5;"></div>
-  <div class="pin" style="top:520px; left:700px; background:#E4572E;"></div>
-  <div class="pin" style="top:600px; left:900px; background:#E4572E;"></div>
-  <div class="pin" style="top:400px; left:1100px; background:#2F8F83;"></div>
-  <div class="pin" style="top:500px; left:1300px; background:#2F8F83;"></div>
-  <div class="pin" style="top:700px; left:1000px; background:#168FC5;"></div>
+  <div class="clip" data-start="0" data-duration="5.376" data-track-index="2">
+    <div class="mapa-viewport">
+      <div class="mapa-world" id="mapa-world" data-layout-allow-overflow>
+        <svg class="mapa-coast-svg" viewBox="0 0 1766 560" preserveAspectRatio="none">
+          <path class="mapa-coast-land"
+            d="M40,190 C160,150 340,140 480,215 C610,280 770,190 900,255 C1010,305 1250,175 1350,275 C1420,340 1620,200 1726,270 L1726,0 L40,0 Z" />
+          <path id="mapa-coast-line" class="mapa-coast-line"
+            d="M40,190 C160,150 340,140 480,215 C610,280 770,190 900,255 C1010,305 1250,175 1350,275 C1420,340 1620,200 1726,270" />
+        </svg>
 
-  <div class="mono" style="position:absolute; bottom:110px; left:260px; font-size:22px; color:#168FC5;">&#9679; la paz</div>
-  <div class="mono" style="position:absolute; bottom:110px; left:520px; font-size:22px; color:#E4572E;">&#9679; san miguel</div>
-  <div class="mono" style="position:absolute; bottom:110px; left:820px; font-size:22px; color:#2F8F83;">&#9679; la uni&oacute;n</div>
+        <div class="mapa-pin-wrap" style="left:140px; top:175px;"><div class="mapa-pin" style="--pin-color:#168FC5;" data-zone="la-paz"></div></div>
+        <div class="mapa-pin-wrap" style="left:280px; top:165px;"><div class="mapa-pin" style="--pin-color:#168FC5;" data-zone="la-paz"></div></div>
+        <div class="mapa-pin-wrap" style="left:460px; top:210px;"><div class="mapa-pin" style="--pin-color:#168FC5;" data-zone="la-paz"></div></div>
+        <div class="mapa-pin-wrap" style="left:760px; top:245px;"><div class="mapa-pin" style="--pin-color:#E4572E;" data-zone="san-miguel"></div></div>
+        <div class="mapa-pin-wrap" style="left:950px; top:265px;"><div class="mapa-pin" style="--pin-color:#E4572E;" data-zone="san-miguel"></div></div>
+        <div class="mapa-pin-wrap" style="left:1330px; top:270px;"><div class="mapa-pin" style="--pin-color:#2F8F83;" data-zone="la-union"></div></div>
+        <div class="mapa-pin-wrap" style="left:1600px; top:260px;"><div class="mapa-pin" style="--pin-color:#2F8F83;" data-zone="la-union"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clip" data-start="0" data-duration="5.376" data-track-index="3">
+    <div class="mapa-legend" id="mapa-legend">
+      <div class="mapa-legend-item" id="mapa-legend-1">
+        <span class="mapa-swatch" style="--pin-color:#168FC5;"></span>
+        <span class="mapa-legend-label">La Paz</span>
+      </div>
+      <div class="mapa-legend-item" id="mapa-legend-2">
+        <span class="mapa-swatch" style="--pin-color:#E4572E;"></span>
+        <span class="mapa-legend-label">San Miguel</span>
+      </div>
+      <div class="mapa-legend-item" id="mapa-legend-3">
+        <span class="mapa-swatch" style="--pin-color:#2F8F83;"></span>
+        <span class="mapa-legend-label">La Uni&oacute;n</span>
+      </div>
+    </div>
+  </div>
 </div>
 
+<script src="assets/gsap.min.js"></script>
 <script>
+(() => {
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
-  window.__timelines["mapa"] = tl;
+  window.__timelines["04-mapa"] = tl;
+
+  const eyebrowWords = document.querySelectorAll('#mapa-eyebrow .word');
+  const headlineWords = document.querySelectorAll('#mapa-headline .word');
+  const coastLine = document.getElementById('mapa-coast-line');
+  const world = document.getElementById('mapa-world');
+  const pins = document.querySelectorAll('.mapa-pin');
+  const legendItems = [
+    document.getElementById('mapa-legend-1'),
+    document.getElementById('mapa-legend-2'),
+    document.getElementById('mapa-legend-3'),
+  ];
+
+  // Setup: measure the coastline path once (never guessed) and hide it via
+  // dash offset until the pen-trace draw fires in Scene 2.
+  const coastLen = coastLine.getTotalLength();
+  coastLine.style.strokeDasharray = `${coastLen}`;
+  coastLine.style.strokeDashoffset = `${coastLen}`;
+
+  // Land tint starts invisible too — Scene 1 keeps the whole map area empty
+  // while only the eyebrow/headline speak.
+  const landFill = document.querySelector('.mapa-coast-land');
+  gsap.set(landFill, { opacity: 0 });
+
+  gsap.set(eyebrowWords, { opacity: 0, y: 14 });
+  gsap.set(headlineWords, { opacity: 0, y: 16 });
+  gsap.set(pins, { opacity: 0, scale: 0.3, y: -16 });
+  gsap.set(legendItems, { opacity: 0, y: 14 });
+
+  // ---- Scene 1 (0.0-1.0s): eyebrow + headline per-word stagger, top-left.
+  // The map area is still empty as the VO opens. ----
+  tl.to(eyebrowWords, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.1 }, 0.05);
+  tl.to(headlineWords, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.09 }, 0.3);
+
+  // ---- Scene 2 (1.0-3.4s): "cada coordenada tomada en campo aparece en un
+  // mapa" — the coastline self-draws, pins drop La Paz -> San Miguel -> La
+  // Unión, while one slow camera push travels across the map (single leg,
+  // multi-phase-camera steady-push pattern: one writer, no drift channel —
+  // the back half of this shot must stay a dead stop per the frame's own
+  // Scene 3 and the video's global no-back-half-pan rule). ----
+  tl.to(landFill, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 1.0);
+  tl.to(coastLine, { strokeDashoffset: 0, duration: 1.05, ease: 'power2.out' }, 1.05);
+
+  tl.to(pins, {
+    opacity: 1, y: 0, scale: 1,
+    duration: 0.4, ease: 'back.out(1.6)', stagger: 0.26,
+  }, 1.4);
+
+  const cam = { s: 1.0, tx: 0, ty: 0 };
+  const applyCamera = () => {
+    world.style.transform = `scale(${cam.s}) translate(${cam.tx}px, ${cam.ty}px)`;
+  };
+  applyCamera();
+  tl.to(cam, {
+    s: 1.06, tx: -22, ty: 5,
+    duration: 2.4, ease: 'power2.out',
+    onUpdate: applyCamera,
+  }, 1.0);
+
+  // ---- Scene 3 (3.4-5.376s): as the last pins land, the camera has already
+  // come to a dead stop (no back-half pan) — the three zone-legend labels
+  // stagger in along the bottom, then the fully populated map just holds as
+  // the proof of the claim. ----
+  tl.to(legendItems, {
+    opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.15,
+  }, 3.35);
+})();
 </script>
-</body>
-</html>
+</template>

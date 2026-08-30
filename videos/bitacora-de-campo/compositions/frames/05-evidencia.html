@@ -1,44 +1,365 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1920, height=1080" />
-<link rel="stylesheet" href="../../vendor/fonts.css" />
-<script src="../../vendor/gsap.min.js"></script>
+<template>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
-  body { font-family:'Inter', sans-serif; color:#172B2F; }
-  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.14em; text-transform:uppercase; }
-  .display { font-family:'Fraunces', serif; font-weight:600; }
-  .grid { position:absolute; top:260px; left:120px; right:120px; bottom:120px; display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 1fr); gap:28px; }
-  .card { border:2px dashed #168FC5; background:rgba(22,143,197,0.06); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-family:'JetBrains Mono', monospace; font-size:16px; color:#526568; text-align:center; padding:12px; }
+  @font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/inter-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-italic.woff2') format('woff2');
+    font-weight: 600; font-style: italic; font-display: block;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: block;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: block;
+  }
+
+  #root {
+    --f05-paper: #F7F8F6;
+    --f05-ink: #172B2F;
+    --f05-cobalt: #168FC5;
+    --f05-grid-line: rgba(22,143,197,0.10);
+    --f05-ink-faint: rgba(22,143,197,0.30);
+    --f05-coral: #E4572E;
+    --f05-teal: #2F8F83;
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    color: var(--f05-ink);
+    container-type: size;
+  }
+
+  #root * { box-sizing: border-box; }
+
+  .clip { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+  /* ---------- ground / permanent frame furniture ---------- */
+  .f05-ground {
+    background:
+      linear-gradient(var(--f05-grid-line) 1px, transparent 1px) 0 0/38.4px 38.4px,
+      linear-gradient(90deg, var(--f05-grid-line) 1px, transparent 1px) 0 0/38.4px 38.4px,
+      var(--f05-paper);
+  }
+  .f05-hairline { position: absolute; left: 76.8px; right: 76.8px; height: 2.3px; background: var(--f05-ink); }
+  .f05-hairline.f05-top { top: 57.6px; }
+  .f05-hairline.f05-bottom { bottom: 57.6px; }
+
+  /* ---------- header ---------- */
+  .f05-camera { position: absolute; inset: 0; transform-origin: center center; }
+
+  .f05-eyebrow {
+    position: absolute; top: 56px; left: 76.8px;
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 16px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--f05-cobalt);
+    opacity: 0;
+  }
+  .f05-headline {
+    position: absolute; top: 90px; left: 76.8px; max-width: 1200px;
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 130px;
+    line-height: 0.98; letter-spacing: -0.005em; color: var(--f05-ink);
+  }
+  .f05-word { display: inline-block; opacity: 0; }
+
+  .f05-topbar-rule {
+    position: absolute; top: 246px; left: 76.8px; width: 1651px; height: 2.3px;
+    background: var(--f05-ink); transform-origin: left center;
+  }
+
+  .f05-tag53 {
+    position: absolute; top: 58px; right: 76.8px;
+    display: flex; flex-direction: column; align-items: flex-end;
+    border: 1.5px solid var(--f05-coral); padding: 10px 18px;
+    background: var(--f05-paper);
+    opacity: 0; transform-origin: right center;
+  }
+  .f05-tag53-num {
+    font-family: 'Fraunces', serif; font-weight: 600; font-size: 48px; line-height: 1;
+    color: var(--f05-coral);
+  }
+  .f05-tag53-label {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--f05-coral); margin-top: 4px;
+  }
+
+  /* ---------- card grid ---------- */
+  .f05-burst-wrap { position: absolute; left: 120px; top: 272px; width: 1680px; height: 586px; }
+
+  .f05-card {
+    position: absolute; top: 50%; left: 50%;
+    width: 399px; height: 279px;
+    border: 1.5px solid var(--f05-ink-faint);
+    background: var(--f05-paper);
+    padding: 22px 24px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .f05-card-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+  .f05-card-foot { display: flex; align-items: center; justify-content: space-between; }
+  .f05-card-index {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em;
+    color: var(--f05-ink-faint);
+  }
+
+  /* abstract photo-silhouette icon (never a real photo) */
+  .f05-photo { position: relative; width: 150px; height: 96px; border: 1.5px solid var(--f05-ink-faint); background: var(--f05-paper); overflow: hidden; flex: none; }
+  .f05-photo::before, .f05-photo::after { content: ""; position: absolute; bottom: 0; width: 0; height: 0; border-style: solid; }
+  .f05-photo::before { left: 6px; border-width: 0 26px 40px 26px; border-color: transparent transparent var(--f05-zone-color, var(--f05-cobalt)) transparent; opacity: 0.5; }
+  .f05-photo::after { left: 54px; border-width: 0 36px 58px 36px; border-color: transparent transparent var(--f05-zone-color, var(--f05-cobalt)) transparent; opacity: 0.3; }
+  .f05-photo-sun { position: absolute; top: 9px; right: 11px; width: 10px; height: 10px; background: var(--f05-zone-color, var(--f05-cobalt)); opacity: 0.7; }
+  .f05-photo-tick { position: absolute; width: 14px; height: 14px; border-top: 2px solid var(--f05-ink); border-left: 2px solid var(--f05-ink); top: 5px; left: 5px; opacity: 0.55; }
+
+  /* abstract map-pin glyph — squared, no circles (frame.md shape law) */
+  .f05-pin { position: relative; width: 22px; height: 30px; opacity: 0; flex: none; margin-top: 6px; }
+  .f05-pin::before { content: ""; position: absolute; top: 0; left: 3px; width: 16px; height: 16px; background: var(--f05-zone-color, var(--f05-cobalt)); transform: rotate(45deg); }
+  .f05-pin::after { content: ""; position: absolute; bottom: 0; left: 10px; width: 2px; height: 13px; background: var(--f05-zone-color, var(--f05-cobalt)); }
+
+  .f05-zone { display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--f05-ink); opacity: 0; }
+  .f05-zone-swatch { width: 9px; height: 9px; background: var(--f05-zone-color, var(--f05-cobalt)); flex: none; }
+
+  /* counter card */
+  .f05-counter-card {
+    position: absolute; top: 50%; left: 50%;
+    width: 399px; height: 279px;
+    border: 1.5px solid var(--f05-cobalt);
+    background: rgba(22,143,197,0.06);
+    padding: 24px 26px;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px;
+    opacity: 0;
+  }
+  .f05-counter-label { font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--f05-ink); opacity: 0; }
+  .f05-counter-row { display: flex; align-items: baseline; }
+  .f05-counter-plus { font-family: 'Fraunces', serif; font-weight: 600; font-size: 64px; color: var(--f05-ink); }
+  .f05-counter-num { font-family: 'Fraunces', serif; font-weight: 600; font-size: 64px; color: var(--f05-cobalt); font-variant-numeric: tabular-nums; display: inline-block; transform-origin: left center; }
+  .f05-counter-suffix { font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f05-ink); opacity: 0; margin-left: 10px; }
 </style>
-</head>
-<body>
-<div id="root" data-composition-id="evidencia" data-start="0" data-duration="8" data-width="1920" data-height="1080"
-     style="position:relative; width:1920px; height:1080px;">
 
-  <div class="mono" style="position:absolute; top:64px; left:120px; font-size:24px; color:#168FC5;">evidencia por sitio</div>
-  <div class="display" style="position:absolute; top:100px; left:120px; font-size:52px;">Foto + mapa, por propuesta</div>
-  <div class="mono" style="position:absolute; top:110px; right:120px; font-size:26px; color:#E4572E;">53 sitios</div>
+<div id="root" data-composition-id="05-evidencia">
 
-  <div class="grid">
-    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
-    <div class="card">[foto sitio]<br/>[mapa]<br/>la paz</div>
-    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
-    <div class="card">[foto sitio]<br/>[mapa]<br/>la paz</div>
-    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
-    <div class="card">[foto sitio]<br/>[mapa]<br/>la paz</div>
-    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
-    <div class="card">+ 46 m&aacute;s&hellip;</div>
+  <div class="clip f05-ground" data-start="0" data-duration="7.211" data-track-index="0">
+    <div class="f05-hairline f05-top"></div>
+    <div class="f05-hairline f05-bottom"></div>
+  </div>
+
+  <div class="clip f05-content" data-start="0" data-duration="7.211" data-track-index="1">
+    <div class="f05-camera" id="f05-camera">
+
+      <div class="f05-eyebrow" id="f05-eyebrow">Evidencia por sitio</div>
+
+      <h1 class="f05-headline" id="f05-headline">
+        <span class="f05-word">Foto</span> <span class="f05-word">+</span> <span class="f05-word">mapa,</span> <span class="f05-word">por</span> <span class="f05-word">propuesta</span>
+      </h1>
+
+      <div class="f05-topbar-rule" id="f05-topbar-rule"></div>
+
+      <div class="f05-tag53" id="f05-tag53">
+        <span class="f05-tag53-num">53</span>
+        <span class="f05-tag53-label">sitios</span>
+      </div>
+
+      <div class="f05-burst-wrap" id="f05-burst-wrap">
+
+        <div class="f05-card" data-target-x="-640.5" data-target-y="-153.5" data-zone-color="var(--f05-cobalt)">
+          <div class="f05-card-row">
+            <div class="f05-photo" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-photo-sun"></span><span class="f05-photo-tick"></span></div>
+            <div class="f05-pin" style="--f05-zone-color:var(--f05-cobalt);"></div>
+          </div>
+          <div class="f05-card-foot">
+            <span class="f05-zone" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-zone-swatch"></span>Oriente</span>
+            <span class="f05-card-index">N&deg;01</span>
+          </div>
+        </div>
+
+        <div class="f05-card" data-target-x="-213.5" data-target-y="-153.5" data-zone-color="var(--f05-teal)">
+          <div class="f05-card-row">
+            <div class="f05-photo" style="--f05-zone-color:var(--f05-teal);"><span class="f05-photo-sun"></span><span class="f05-photo-tick"></span></div>
+            <div class="f05-pin" style="--f05-zone-color:var(--f05-teal);"></div>
+          </div>
+          <div class="f05-card-foot">
+            <span class="f05-zone" style="--f05-zone-color:var(--f05-teal);"><span class="f05-zone-swatch"></span>La Paz</span>
+            <span class="f05-card-index">N&deg;02</span>
+          </div>
+        </div>
+
+        <div class="f05-card" data-target-x="213.5" data-target-y="-153.5" data-zone-color="var(--f05-cobalt)">
+          <div class="f05-card-row">
+            <div class="f05-photo" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-photo-sun"></span><span class="f05-photo-tick"></span></div>
+            <div class="f05-pin" style="--f05-zone-color:var(--f05-cobalt);"></div>
+          </div>
+          <div class="f05-card-foot">
+            <span class="f05-zone" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-zone-swatch"></span>Oriente</span>
+            <span class="f05-card-index">N&deg;03</span>
+          </div>
+        </div>
+
+        <div class="f05-card" data-target-x="640.5" data-target-y="-153.5" data-zone-color="var(--f05-teal)">
+          <div class="f05-card-row">
+            <div class="f05-photo" style="--f05-zone-color:var(--f05-teal);"><span class="f05-photo-sun"></span><span class="f05-photo-tick"></span></div>
+            <div class="f05-pin" style="--f05-zone-color:var(--f05-teal);"></div>
+          </div>
+          <div class="f05-card-foot">
+            <span class="f05-zone" style="--f05-zone-color:var(--f05-teal);"><span class="f05-zone-swatch"></span>La Paz</span>
+            <span class="f05-card-index">N&deg;04</span>
+          </div>
+        </div>
+
+        <div class="f05-card" data-target-x="-640.5" data-target-y="153.5" data-zone-color="var(--f05-cobalt)">
+          <div class="f05-card-row">
+            <div class="f05-photo" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-photo-sun"></span><span class="f05-photo-tick"></span></div>
+            <div class="f05-pin" style="--f05-zone-color:var(--f05-cobalt);"></div>
+          </div>
+          <div class="f05-card-foot">
+            <span class="f05-zone" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-zone-swatch"></span>Oriente</span>
+            <span class="f05-card-index">N&deg;05</span>
+          </div>
+        </div>
+
+        <div class="f05-card" data-target-x="-213.5" data-target-y="153.5" data-zone-color="var(--f05-teal)">
+          <div class="f05-card-row">
+            <div class="f05-photo" style="--f05-zone-color:var(--f05-teal);"><span class="f05-photo-sun"></span><span class="f05-photo-tick"></span></div>
+            <div class="f05-pin" style="--f05-zone-color:var(--f05-teal);"></div>
+          </div>
+          <div class="f05-card-foot">
+            <span class="f05-zone" style="--f05-zone-color:var(--f05-teal);"><span class="f05-zone-swatch"></span>La Paz</span>
+            <span class="f05-card-index">N&deg;06</span>
+          </div>
+        </div>
+
+        <div class="f05-card" data-target-x="213.5" data-target-y="153.5" data-zone-color="var(--f05-cobalt)">
+          <div class="f05-card-row">
+            <div class="f05-photo" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-photo-sun"></span><span class="f05-photo-tick"></span></div>
+            <div class="f05-pin" style="--f05-zone-color:var(--f05-cobalt);"></div>
+          </div>
+          <div class="f05-card-foot">
+            <span class="f05-zone" style="--f05-zone-color:var(--f05-cobalt);"><span class="f05-zone-swatch"></span>Oriente</span>
+            <span class="f05-card-index">N&deg;07</span>
+          </div>
+        </div>
+
+        <div class="f05-counter-card" id="f05-counter-card" data-target-x="640.5" data-target-y="153.5">
+          <span class="f05-counter-label" id="f05-counter-label">M&aacute;s sitios</span>
+          <div class="f05-counter-row">
+            <span class="f05-counter-plus">+</span><span class="f05-counter-num" id="f05-counter-num">0</span>
+            <span class="f05-counter-suffix" id="f05-counter-suffix">m&aacute;s&hellip;</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
 </div>
 
+<script src="assets/gsap.min.js"></script>
 <script>
+(function () {
   window.__timelines = window.__timelines || {};
-  const tl = gsap.timeline({ paused: true });
-  window.__timelines["evidencia"] = tl;
+  var tl = gsap.timeline({ paused: true });
+  window.__timelines["05-evidencia"] = tl;
+
+  var EXPAND_DUR = 1.0;
+  var EXPAND_EASE = "power3.out";
+  var START_PROGRESS = 0.15;
+  var starts = [1.5, 2.1, 2.7, 3.3, 3.9, 4.5, 5.1];
+
+  var cards = document.querySelectorAll("#f05-burst-wrap .f05-card");
+
+  cards.forEach(function (card, i) {
+    var tx = Number(card.dataset.targetX);
+    var ty = Number(card.dataset.targetY);
+    var t0 = starts[i];
+
+    tl.fromTo(
+      card,
+      { xPercent: -50, yPercent: -50, x: tx * START_PROGRESS, y: ty * START_PROGRESS, scale: 0.6, opacity: 0 },
+      { x: tx, y: ty, scale: 1, opacity: 1, duration: EXPAND_DUR, ease: EXPAND_EASE },
+      t0
+    );
+
+    var pin = card.querySelector(".f05-pin");
+    tl.fromTo(
+      pin,
+      { scale: 0, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" },
+      t0 + 0.55
+    );
+
+    var zone = card.querySelector(".f05-zone");
+    tl.fromTo(
+      zone,
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" },
+      t0 + 0.62
+    );
+  });
+
+  // --- header (Scene 1: 0.0-1.5s) ---
+  tl.fromTo("#f05-eyebrow", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0);
+  tl.fromTo(
+    "#f05-headline .f05-word",
+    { opacity: 0, y: 24 },
+    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out", stagger: 0.12 },
+    0.15
+  );
+  tl.fromTo("#f05-topbar-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 0.9);
+
+  // --- counter card: place statically at its slot, hidden, from t=0 ---
+  var counterCard = document.getElementById("f05-counter-card");
+  tl.set(counterCard, {
+    xPercent: -50,
+    yPercent: -50,
+    x: Number(counterCard.dataset.targetX),
+    y: Number(counterCard.dataset.targetY),
+  }, 0);
+
+  // --- Scene 3 (~5.9-7.211s): +46 counter reveal + "53 sitios" tag lands coral ---
+  tl.fromTo("#f05-tag53", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" }, 5.9);
+
+  tl.fromTo(counterCard, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 5.9);
+  tl.fromTo("#f05-counter-label", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.9);
+
+  var counterEl = document.getElementById("f05-counter-num");
+  var state = { value: 0 };
+  var COUNT_DUR = 1.0;
+  var COUNT_EASE = "power2.out";
+  var START_SCALE = 0.5;
+
+  tl.to(
+    state,
+    {
+      value: 46,
+      duration: COUNT_DUR,
+      ease: COUNT_EASE,
+      onUpdate: function () {
+        counterEl.textContent = Math.round(state.value).toLocaleString();
+      },
+    },
+    6.05
+  );
+  tl.fromTo(counterEl, { scale: START_SCALE }, { scale: 1, duration: COUNT_DUR, ease: COUNT_EASE }, 6.05);
+
+  tl.fromTo(
+    "#f05-counter-suffix",
+    { opacity: 0, y: 16 },
+    { opacity: 1, y: 0, duration: 0.16, ease: "back.out(1.5)" },
+    6.05 + COUNT_DUR
+  );
+
+  // --- gentle whole-frame push-in over the settled hold ---
+  tl.fromTo("#f05-camera", { scale: 1 }, { scale: 1.018, duration: 1.7, ease: "power1.inOut" }, 5.5);
+})();
 </script>
-</body>
-</html>
+</template>
