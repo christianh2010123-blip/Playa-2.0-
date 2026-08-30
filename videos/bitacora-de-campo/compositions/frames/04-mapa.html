@@ -65,7 +65,7 @@
     position: absolute;
     top: 64px;
     left: 77px;
-    max-width: 780px;
+    max-width: 1300px;
   }
   #root .mapa-eyebrow {
     font-family: 'JetBrains Mono', monospace;
@@ -73,7 +73,7 @@
     font-size: 22px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #168FC5;
+    color: #137AA8;
   }
   #root .mapa-eyebrow .word { display: inline-block; opacity: 0; }
   #root .mapa-eyebrow .word + .word { margin-left: 0.4em; }
@@ -82,8 +82,8 @@
     margin-top: 18px;
     font-family: 'Fraunces', serif;
     font-weight: 600;
-    font-size: 4.6cqw;
-    line-height: 0.95;
+    font-size: 3.4cqw;
+    line-height: 1.15;
     color: #172B2F;
   }
   #root .mapa-headline .word { display: inline-block; opacity: 0; }
@@ -265,7 +265,7 @@
 
   tl.to(pins, {
     opacity: 1, y: 0, scale: 1,
-    duration: 0.4, ease: 'back.out(1.6)', stagger: 0.26,
+    duration: 0.4, ease: 'power3.out', stagger: 0.26,
   }, 1.4);
 
   const cam = { s: 1.0, tx: 0, ty: 0 };
