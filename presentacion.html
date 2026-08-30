@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión Sostenible de Playas y Ecosistemas Costeros · ASA</title>
+<meta name="description" content="Proyecto 2026-2027 · Autoridad Salvadoreña del Agua · Gestión Sostenible de Playas y Ecosistemas Costeros">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#081C3C;
+    --navy-2:#0E2A56;
+    --deep:#052042;
+    --teal:#1C8FA6;
+    --cyan:#29B6E8;
+    --mint:#02C39A;
+    --sand:#F4EFE6;
+    --ink:#0A1524;
+    --paper:#FBFAF7;
+    --muted:#5C6B7A;
+    --line:rgba(8,28,60,0.10);
+    --shadow: 0 20px 60px -20px rgba(8,28,60,0.35);
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Manrope',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  ::selection{background:var(--mint);color:#fff;}
+
+  /* ---------- progress bar ---------- */
+  #progress{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--cyan),var(--mint));
+    z-index:9999;transition:width .1s linear;
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px clamp(20px,5vw,56px);
+    background:rgba(8,20,40,0);
+    transition:background .4s var(--ease), padding .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  nav.scrolled{
+    background:rgba(6,17,36,0.82);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    padding:10px clamp(20px,5vw,56px);
+    box-shadow:0 10px 30px -15px rgba(0,0,0,0.4);
+  }
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand .chip{
+    background:#fff;border-radius:10px;padding:6px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.15);
+    display:flex;align-items:center;
+  }
+  .brand .chip img{height:20px;width:auto;}
+  .brand span{color:#fff;font-size:12.5px;letter-spacing:.06em;font-weight:600;opacity:.9;text-transform:uppercase;}
+  .dotnav{display:flex;gap:9px;}
+  .dotnav button{
+    width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);
+    background:transparent;cursor:pointer;padding:0;transition:all .3s var(--ease);
+  }
+  .dotnav button.active{background:var(--cyan);border-color:var(--cyan);transform:scale(1.35);}
+  @media (max-width:760px){ .dotnav{display:none;} }
+
+  section{position:relative;padding:clamp(70px,12vh,140px) clamp(20px,6vw,64px);}
+  .wrap{max-width:1180px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--mint);border-radius:2px;}
+
+  /* ---------- reveal utility ---------- */
+  .reveal{opacity:0;transform:translateY(42px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-l{opacity:0;transform:translateX(-56px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  .reveal-l.in{opacity:1;transform:translateX(0);}
+  .reveal-r{opacity:0;transform:translateX(56px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  .reveal-r.in{opacity:1;transform:translateX(0);}
+  .reveal-scale{opacity:0;transform:scale(.85);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+  .reveal-scale.in{opacity:1;transform:scale(1);}
+  .stagger > *{transition-delay:calc(var(--i,0) * 90ms);}
+
+  /* ================= HERO ================= */
+  #hero{
+    height:100vh;min-height:640px;display:flex;align-items:flex-end;
+    padding:0;overflow:hidden;background:var(--navy);
+  }
+  #hero .bg{
+    position:absolute;inset:0;overflow:hidden;
+  }
+  #hero .bg img{
+    width:100%;height:100%;object-fit:cover;
+    transform:scale(1.15);
+    animation:kenburns 22s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{
+    0%{transform:scale(1.15) translate(0,0);}
+    100%{transform:scale(1.28) translate(-2%,-2%);}
+  }
+  #hero .scrim{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, rgba(5,17,36,.55) 0%, rgba(5,17,36,.35) 35%, rgba(5,17,36,.75) 78%, rgba(5,17,36,.96) 100%),
+      linear-gradient(100deg, rgba(4,15,33,.75) 0%, rgba(4,15,33,.15) 55%);
+  }
+  .particles{position:absolute;inset:0;pointer-events:none;}
+  .particles span{
+    position:absolute;bottom:-10%;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(255,255,255,0) 70%);
+    opacity:.5;
+    animation:rise linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0);opacity:0;}
+    10%{opacity:.6;}
+    100%{transform:translateY(-115vh) translateX(var(--drift,20px));opacity:0;}
+  }
+  #hero .content{
+    position:relative;z-index:2;color:#fff;width:100%;
+    max-width:1180px;margin:0 auto;
+    padding:0 clamp(20px,6vw,64px) 96px;
+  }
+  .tagline-badge{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(6px);
+    padding:8px 16px;border-radius:100px;font-size:12.5px;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px;
+    opacity:0;animation:fadeUp .9s var(--ease) .3s forwards;
+  }
+  .tagline-badge b{color:var(--cyan);font-weight:800;}
+  #hero h1{
+    font-size:clamp(2.4rem,6.2vw,5rem);line-height:1.03;font-weight:600;
+    margin:0 0 22px;max-width:920px;
+  }
+  #hero h1 .line{display:block;overflow:hidden;}
+  #hero h1 .line span{display:inline-block;transform:translateY(110%);animation:lineUp 1s var(--ease) forwards;}
+  #hero h1 .line:nth-child(1) span{animation-delay:.5s;}
+  #hero h1 .line:nth-child(2) span{animation-delay:.66s;color:var(--cyan);}
+  @keyframes lineUp{to{transform:translateY(0);}}
+  #hero p.lead{
+    font-size:clamp(1rem,1.6vw,1.25rem);max-width:560px;color:rgba(255,255,255,.86);
+    margin:0 0 40px;font-weight:400;line-height:1.55;
+    opacity:0;animation:fadeUp .9s var(--ease) .85s forwards;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+  .hero-stats{
+    display:flex;gap:clamp(22px,4vw,56px);flex-wrap:wrap;
+    opacity:0;animation:fadeUp .9s var(--ease) 1.05s forwards;
+  }
+  .hero-stats .stat b{
+    display:block;font-family:'Fraunces',serif;font-size:clamp(1.6rem,3vw,2.4rem);
+    font-weight:600;color:#fff;line-height:1;
+  }
+  .hero-stats .stat span{font-size:12.5px;color:rgba(255,255,255,.68);letter-spacing:.04em;}
+  .scroll-cue{
+    position:absolute;right:clamp(20px,6vw,64px);bottom:36px;z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,.75);
+  }
+  .scroll-cue .line{width:1px;height:46px;background:rgba(255,255,255,.35);position:relative;overflow:hidden;}
+  .scroll-cue .line i{position:absolute;top:-40%;left:0;width:100%;height:40%;background:linear-gradient(#29B6E8,#02C39A);animation:cue 1.8s ease-in-out infinite;}
+  @keyframes cue{0%{top:-40%;}60%{top:100%;}100%{top:100%;}}
+  .scroll-cue span{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-rl;}
+
+  .wave-divider{position:absolute;left:0;right:0;bottom:-1px;line-height:0;z-index:2;}
+  .wave-divider svg{width:100%;height:auto;display:block;}
+  .wave-divider path{animation:waveShift 12s ease-in-out infinite alternate;}
+  @keyframes waveShift{from{d:path("M0,40 C300,90 900,0 1440,50 L1440,120 L0,120 Z");}to{d:path("M0,60 C400,10 1000,100 1440,30 L1440,120 L0,120 Z");}}
+
+  /* ================= VISION ================= */
+  #vision{background:var(--paper);}
+  .vision-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;}
+  @media (max-width:900px){.vision-grid{grid-template-columns:1fr;gap:40px;}}
+  #vision h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:600;line-height:1.12;margin:0 0 22px;color:var(--navy);}
+  #vision p.body{color:var(--muted);font-size:1.02rem;line-height:1.75;margin:0 0 34px;}
+  .kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .kpi{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 18px;
+    box-shadow:0 10px 30px -18px rgba(8,28,60,.25);
+  }
+  .kpi b{
+    display:block;font-family:'Fraunces',serif;font-weight:600;
+    font-size:clamp(1.7rem,3vw,2.3rem);color:var(--teal);line-height:1;
+  }
+  .kpi span{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.4;}
+  @media (max-width:560px){.kpi-row{grid-template-columns:1fr;}}
+  .media-frame{
+    position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+    aspect-ratio:4/5;
+  }
+  .media-frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);}
+  .media-frame:hover img{transform:scale(1.06);}
+  .media-frame .frame-tag{
+    position:absolute;left:18px;bottom:18px;background:rgba(8,20,40,.55);backdrop-filter:blur(6px);
+    color:#fff;padding:8px 14px;border-radius:100px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;
+  }
+
+  /* ================= SECTION HEADER shared ================= */
+  .section-head{max-width:640px;margin:0 auto 56px;text-align:left;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:600;color:var(--navy);margin:0 0 14px;line-height:1.14;}
+  .section-head p{color:var(--muted);font-size:1.02rem;line-height:1.65;margin:0;}
+
+  /* ================= COVERAGE (zonas) ================= */
+  #cobertura{background:linear-gradient(180deg,var(--paper),#EFF4F6);}
+  .zone-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  @media (max-width:820px){.zone-grid{grid-template-columns:1fr;}}
+  .zone-card{
+    background:#fff;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+    border:1px solid var(--line);
+  }
+  .zone-card .img-wrap{position:relative;height:230px;overflow:hidden;}
+  .zone-card .img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);}
+  .zone-card:hover .img-wrap img{transform:scale(1.08);}
+  .zone-card .num{
+    position:absolute;top:16px;left:16px;width:38px;height:38px;border-radius:50%;
+    background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-family:'Fraunces',serif;box-shadow:0 8px 18px -6px rgba(2,195,154,.6);
+  }
+  .zone-card .body{padding:26px 26px 30px;}
+  .zone-card h3{margin:0 0 6px;font-size:1.4rem;color:var(--navy);font-weight:600;}
+  .zone-card .route{font-size:13px;color:var(--teal);font-weight:700;margin-bottom:12px;}
+  .zone-card p{color:var(--muted);font-size:.95rem;line-height:1.6;margin:0;}
+
+  /* ================= MODELO (4 componentes overview) ================= */
+  #modelo{background:var(--navy);color:#fff;position:relative;overflow:hidden;}
+  #modelo::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(ellipse 60% 50% at 80% 20%, rgba(41,182,232,.22), transparent 60%),
+               radial-gradient(ellipse 50% 40% at 10% 90%, rgba(2,195,154,.18), transparent 60%);
+    pointer-events:none;
+  }
+  #modelo .section-head h2{color:#fff;}
+  #modelo .section-head p{color:rgba(255,255,255,.68);}
+  #modelo .eyebrow{color:var(--mint);}
+  .comp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:1;}
+  @media (max-width:960px){.comp-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.comp-grid{grid-template-columns:1fr;}}
+  .comp-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:20px;padding:28px 22px;backdrop-filter:blur(6px);
+    transition:transform .5s var(--ease), background .5s var(--ease), border-color .5s var(--ease);
+    cursor:default;
+  }
+  .comp-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.11);border-color:rgba(41,182,232,.5);}
+  .comp-card .ic{
+    width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--cyan),var(--mint));margin-bottom:20px;
+    box-shadow:0 10px 24px -8px rgba(41,182,232,.6);
+  }
+  .comp-card .ic img{width:28px;height:28px;filter:brightness(0) invert(1);}
+  .comp-card .step{font-size:11.5px;color:var(--mint);font-weight:800;letter-spacing:.1em;margin-bottom:8px;}
+  .comp-card h3{margin:0 0 10px;font-size:1.15rem;font-weight:600;line-height:1.3;}
+  .comp-card p{margin:0;font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.55;}
+
+  /* ================= COMPONENT DETAIL sections ================= */
+  .comp-detail{background:var(--paper);}
+  .comp-detail.alt{background:#fff;}
+  .cd-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  @media (max-width:900px){.cd-grid{grid-template-columns:1fr;gap:36px;}}
+  .cd-grid.reverse .cd-media{order:2;}
+  @media (max-width:900px){.cd-grid.reverse .cd-media{order:0;}}
+  .cd-tag{
+    display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--teal),var(--navy));
+    color:#fff;padding:7px 16px;border-radius:100px;font-size:11.5px;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;margin-bottom:20px;
+  }
+  .cd-text h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:600;color:var(--navy);margin:0 0 18px;line-height:1.18;}
+  .cd-text p.desc{color:var(--muted);font-size:1rem;line-height:1.7;margin:0 0 28px;}
+  .feat-list{display:flex;flex-direction:column;gap:16px;margin:0;padding:0;list-style:none;}
+  .feat-list li{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 8px 22px -16px rgba(8,28,60,.3);
+  }
+  .comp-detail.alt .feat-list li{background:var(--sand);border-color:transparent;}
+  .feat-list .ic-sm{
+    flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--mint));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feat-list .ic-sm img{width:19px;height:19px;filter:brightness(0) invert(1);}
+  .feat-list b{display:block;color:var(--navy);font-size:.95rem;margin-bottom:3px;}
+  .feat-list span{display:block;color:var(--muted);font-size:.85rem;line-height:1.5;}
+  .cd-media{position:relative;}
+  .cd-media .media-frame{aspect-ratio:5/4;}
+  .cd-media .float-card{
+    position:absolute;bottom:-24px;left:-24px;background:#fff;border-radius:18px;
+    padding:16px 20px;box-shadow:0 20px 40px -12px rgba(8,28,60,.35);
+    display:flex;align-items:center;gap:14px;max-width:230px;
+  }
+  @media (max-width:520px){.cd-media .float-card{position:static;margin-top:16px;max-width:none;}}
+  .float-card .num{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;color:var(--mint);}
+  .float-card span{font-size:12px;color:var(--muted);line-height:1.4;}
+
+  /* table for componente 2 */
+  .zone-table{width:100%;border-collapse:collapse;margin-top:6px;}
+  .zone-table th{
+    text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    padding:0 10px 10px;font-weight:700;
+  }
+  .zone-table td{padding:12px 10px;border-top:1px solid var(--line);font-size:.9rem;color:var(--navy);}
+  .zone-table td.km{font-weight:700;color:var(--teal);white-space:nowrap;}
+  .zone-table tr:hover td{background:rgba(41,182,232,.06);}
+
+  /* Componente 4 models row */
+  .models-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;}
+  @media (max-width:560px){.models-row{grid-template-columns:1fr;}}
+  .model-pill{
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;
+    box-shadow:0 8px 20px -16px rgba(8,28,60,.3);
+  }
+  .model-pill .dot{width:10px;height:10px;border-radius:50%;margin:0 auto 10px;background:var(--mint);}
+  .model-pill b{display:block;font-size:.85rem;color:var(--navy);}
+  .model-pill span{font-size:.75rem;color:var(--muted);}
+
+  /* ================= SOPORTE ================= */
+  #soporte{background:linear-gradient(180deg,#fff,var(--sand));}
+  .support-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center;}
+  @media (max-width:900px){.support-grid{grid-template-columns:1fr;gap:36px;}}
+  .support-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media (max-width:520px){.support-list{grid-template-columns:1fr;}}
+  .support-item{padding:22px;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:0 10px 26px -18px rgba(8,28,60,.3);}
+  .support-item .ic-sm{width:42px;height:42px;border-radius:12px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .support-item .ic-sm img{width:21px;height:21px;filter:brightness(0) invert(1);}
+  .support-item h4{margin:0 0 8px;font-size:.98rem;color:var(--navy);font-weight:700;}
+  .support-item p{margin:0;font-size:.84rem;color:var(--muted);line-height:1.55;}
+
+  /* ================= BUENAS PRACTICAS ================= */
+  #practicas{background:var(--navy);color:#fff;}
+  #practicas .section-head h2{color:#fff;}
+  #practicas .section-head p{color:rgba(255,255,255,.68);}
+  #practicas .eyebrow{color:var(--mint);}
+  .practice-strip{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.14);}
+  .practice-row{
+    display:grid;grid-template-columns:50px 220px 1fr;gap:26px;align-items:center;
+    padding:26px 6px;border-bottom:1px solid rgba(255,255,255,.14);
+    transition:background .4s var(--ease), padding-left .4s var(--ease);
+  }
+  .practice-row:hover{background:rgba(255,255,255,.05);padding-left:16px;}
+  @media (max-width:760px){.practice-row{grid-template-columns:40px 1fr;grid-template-rows:auto auto;}}
+  .practice-row .ic-sm{width:44px;height:44px;border-radius:13px;background:rgba(41,182,232,.16);border:1px solid rgba(41,182,232,.4);display:flex;align-items:center;justify-content:center;}
+  .practice-row .ic-sm img{width:22px;height:22px;filter:invert(70%) sepia(70%) saturate(400%) hue-rotate(150deg) brightness(1.3);}
+  .practice-row h4{margin:0;font-size:1.02rem;font-weight:700;}
+  .practice-row p{margin:0;font-size:.88rem;color:rgba(255,255,255,.62);line-height:1.55;}
+
+  /* ================= HOJA DE RUTA ================= */
+  #ruta{background:var(--paper);}
+  .timeline{position:relative;padding-top:20px;}
+  .timeline::before{
+    content:"";position:absolute;top:38px;left:0;right:0;height:3px;
+    background:var(--line);border-radius:3px;
+  }
+  .timeline .fill{
+    position:absolute;top:38px;left:0;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--teal),var(--mint));width:0%;
+    transition:width 1.4s var(--ease);
+  }
+  .t-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;}
+  @media (max-width:820px){.t-row{grid-template-columns:1fr 1fr;row-gap:40px;}}
+  @media (max-width:520px){.t-row{grid-template-columns:1fr;}}
+  .t-item{padding-top:56px;position:relative;}
+  .t-item .node{
+    position:absolute;top:24px;left:0;width:30px;height:30px;border-radius:50%;
+    background:#fff;border:3px solid var(--teal);display:flex;align-items:center;justify-content:center;
+    z-index:1;transition:all .5s var(--ease);
+  }
+  .t-item.on .node{background:var(--mint);border-color:var(--mint);transform:scale(1.15);}
+  .t-item .node img{width:14px;height:14px;filter:brightness(0) saturate(100%) invert(38%) sepia(94%) saturate(1200%) hue-rotate(160deg);}
+  .t-item.on .node img{filter:brightness(0) invert(1);}
+  .t-item .date{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+  .t-item h4{margin:0 0 6px;font-size:1rem;color:var(--navy);font-weight:700;}
+  .t-item p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.5;}
+  .ruta-note{margin-top:44px;padding:18px 22px;background:#fff;border:1px dashed var(--line);border-radius:14px;font-size:.85rem;color:var(--muted);}
+
+  /* ================= CIERRE / GRACIAS ================= */
+  #cierre{
+    background:var(--navy);color:#fff;text-align:center;overflow:hidden;position:relative;
+    padding-top:120px;padding-bottom:0;
+  }
+  #cierre .bgimg{position:absolute;inset:0;z-index:0;}
+  #cierre .bgimg img{width:100%;height:100%;object-fit:cover;opacity:.24;filter:saturate(1.1);}
+  #cierre .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,28,60,.55),var(--navy) 85%);}
+  #cierre .inner{position:relative;z-index:1;max-width:760px;margin:0 auto;}
+  #cierre .eyebrow{justify-content:center;color:var(--mint);}
+  #cierre .eyebrow::before{display:none;}
+  #cierre h2{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:600;margin:0 0 20px;}
+  #cierre .grand-tag{
+    font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.6rem);
+    color:rgba(255,255,255,.88);margin:0 0 46px;font-weight:500;
+  }
+  .logo-lockup{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:56px;}
+  .logo-lockup .chip{background:#fff;padding:10px 16px;border-radius:12px;}
+  .logo-lockup .chip img{height:26px;}
+  .logo-lockup .divider{width:1px;height:28px;background:rgba(255,255,255,.3);}
+  .logo-lockup .gov{font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.75);text-align:left;line-height:1.4;}
+  .logo-lockup .gov b{display:block;color:#fff;font-size:12.5px;}
+  footer{position:relative;z-index:1;padding:26px 20px;border-top:1px solid rgba(255,255,255,.12);
+    font-size:12px;color:rgba(255,255,255,.5);display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+
+  /* wave svg accents reused */
+  .sep{line-height:0;}
+  .sep svg{width:100%;height:70px;display:block;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="brand">
+    <div class="chip"><img src="assets/presentacion/logo.png" alt="ASA"></div>
+    <span>Autoridad Salvadoreña del Agua</span>
+  </div>
+  <div class="dotnav" id="dotnav"></div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero" data-section="Portada">
+  <div class="bg"><img src="assets/presentacion/hero.jpg" alt="Vista aérea de playa y oleaje en la costa de El Salvador"></div>
+  <div class="scrim"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="content">
+    <div class="tagline-badge">Gobierno de El Salvador &nbsp;·&nbsp; <b>Proyecto 2026 – 2027</b></div>
+    <h1>
+      <span class="line"><span>Gestión Sostenible de Playas</span></span>
+      <span class="line"><span>y Ecosistemas Costeros</span></span>
+    </h1>
+    <p class="lead">Un litoral más limpio y mejor cuidado: intervención integral de la Autoridad Salvadoreña del Agua para conservar y transformar el uso responsable de la costa salvadoreña.</p>
+    <div class="hero-stats">
+      <div class="stat"><b data-count="2">0</b><span>Frentes de trabajo costero</span></div>
+      <div class="stat"><b data-count="4">0</b><span>Componentes técnicos integrados</span></div>
+      <div class="stat"><b data-count="39" data-suffix=" km">0</b><span>De litoral bajo intervención</span></div>
+    </div>
+  </div>
+
+  <div class="scroll-cue"><span>Desplázate</span><div class="line"><i></i></div></div>
+
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path fill="#FBFAF7" d="M0,40 C300,90 900,0 1440,50 L1440,120 L0,120 Z"></path></svg>
+  </div>
+</section>
+
+<!-- ===================== VISION ===================== -->
+<section id="vision" data-section="Visión">
+  <div class="wrap vision-grid">
+    <div class="reveal-l">
+      <div class="eyebrow">Visión general del proyecto</div>
+      <h2>Un litoral más limpio<br>y mejor cuidado.</h2>
+      <p class="body">El Proyecto Integral de Gestión Sostenible de Playas y Ecosistemas Costeros busca fortalecer la conservación y el uso responsable del litoral salvadoreño mediante una intervención integral: limpieza manual de cuerpos de agua que desembocan en las playas, limpieza mecanizada de franjas costeras, estaciones de reciclaje y dispensadores de agua potable que fomenten prácticas sostenibles entre residentes y visitantes.</p>
+      <div class="kpi-row stagger">
+        <div class="kpi reveal" style="--i:0"><b data-count="2">0</b><span>Frentes de trabajo costero</span></div>
+        <div class="kpi reveal" style="--i:1"><b data-count="4">0</b><span>Componentes técnicos integrados</span></div>
+        <div class="kpi reveal" style="--i:2"><b data-count="39" data-suffix=" km">0</b><span>De litoral bajo intervención directa</span></div>
+      </div>
+    </div>
+    <div class="reveal-r">
+      <div class="media-frame">
+        <img src="assets/presentacion/vision-coastline.jpg" alt="Litoral salvadoreño visto desde el aire">
+        <div class="frame-tag">Litoral del Pacífico</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COBERTURA ===================== -->
+<section id="cobertura" data-section="Cobertura">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Cobertura geográfica</div>
+      <h2>Dos frentes de trabajo</h2>
+      <p>Un litoral dividido en dos zonas estratégicas, cada una con retos ecológicos y turísticos propios.</p>
+    </div>
+    <div class="zone-grid">
+      <div class="zone-card reveal-l">
+        <div class="img-wrap"><div class="num">1</div><img src="assets/presentacion/zone1.jpg" alt="Zona 1 — Costa del Sol"></div>
+        <div class="body">
+          <h3>Costa del Sol</h3>
+          <div class="route">Desde Playa San Marcelino hasta La Puntilla</div>
+          <p>Litoral del Pacífico central, departamento de La Paz. Incluye tramos de alta afluencia turística y zonas de anidación sensibles.</p>
+        </div>
+      </div>
+      <div class="zone-card reveal-r">
+        <div class="img-wrap"><div class="num">2</div><img src="assets/presentacion/zone2.jpg" alt="Zona 2 — Costas de Oriente"></div>
+        <div class="body">
+          <h3>Costas de Oriente</h3>
+          <div class="route">Desde playa El Cuco hasta playa El Tamarindo</div>
+          <p>Litoral oriental, entre San Miguel y La Unión. Combina esteros, manglares y playas de anidación de tortuga marina.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MODELO (overview 4 componentes) ===================== -->
+<section id="modelo" data-section="Modelo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Modelo de intervención</div>
+      <h2>Cuatro componentes,<br>un mismo litoral</h2>
+      <p>Cada componente actúa sobre una causa concreta de deterioro costero, desde la fuente de los residuos hasta la experiencia del visitante en playa.</p>
+    </div>
+    <div class="comp-grid stagger">
+      <div class="comp-card reveal" style="--i:0">
+        <div class="ic"><img src="assets/presentacion/icons/drop.png" alt=""></div>
+        <div class="step">Componente 01</div>
+        <h3>Limpieza manual</h3>
+        <p>De cuerpos de agua que desembocan en las playas.</p>
+      </div>
+      <div class="comp-card reveal" style="--i:1">
+        <div class="ic"><img src="assets/presentacion/icons/truck.png" alt=""></div>
+        <div class="step">Componente 02</div>
+        <h3>Limpieza mecanizada</h3>
+        <p>De playas con maquinaria especializada.</p>
+      </div>
+      <div class="comp-card reveal" style="--i:2">
+        <div class="ic"><img src="assets/presentacion/icons/recycle.png" alt=""></div>
+        <div class="step">Componente 03</div>
+        <h3>Estaciones de reciclaje</h3>
+        <p>En puntos estratégicos de alta afluencia.</p>
+      </div>
+      <div class="comp-card reveal" style="--i:3">
+        <div class="ic"><img src="assets/presentacion/icons/bottle.png" alt=""></div>
+        <div class="step">Componente 04</div>
+        <h3>Dispensadores de agua potable</h3>
+        <p>Gratuita y accesible en zonas costeras.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPONENTE 1 ===================== -->
+<section class="comp-detail" data-section="Comp. 1">
+  <div class="wrap cd-grid">
+    <div class="cd-text reveal-l">
+      <div class="cd-tag">Componente 01</div>
+      <h3>Limpieza manual de cuerpos de agua que desembocan en las playas</h3>
+      <p class="desc">Limpieza no mecanizada de desechos sólidos presentes en cuerpos de agua que desembocan en la playa, evitando que dichos residuos terminen en el mar.</p>
+      <ul class="feat-list">
+        <li><div class="ic-sm"><img src="assets/presentacion/icons/mappin.png" alt=""></div><div><b>Zona 1 — Estero Jaltepeque</b><span>Desembocaduras y cuerpos de agua bajo intervención directa.</span></div></li>
+        <li><div class="ic-sm"><img src="assets/presentacion/icons/drop.png" alt=""></div><div><b>Zona 2 — Esteros Las Tunas y El Tamarindo</b><span>Cuerpos de agua costeros con limpieza periódica.</span></div></li>
+        <li><div class="ic-sm"><img src="assets/presentacion/icons/checkcircle.png" alt=""></div><div><b>Resultado</b><span>Playas limpias y ecosistemas de manglar protegidos.</span></div></li>
+      </ul>
+    </div>
+    <div class="cd-media reveal-r">
+      <div class="media-frame"><img src="assets/presentacion/comp1-map1.jpg" alt="Cuadrilla de limpieza en el estero, Zona 1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPONENTE 2 ===================== -->
+<section class="comp-detail alt" data-section="Comp. 2">
+  <div class="wrap cd-grid reverse">
+    <div class="cd-text reveal-r">
+      <div class="cd-tag">Componente 02</div>
+      <h3>Limpieza mecanizada de playas</h3>
+      <p class="desc">Extracción de basura mediante equipo especializado que retira residuos sólidos de las playas, clave para mejorar la calidad del ecosistema costero marino.</p>
+      <table class="zone-table">
+        <thead><tr><th>Zona</th><th>Playas incluidas</th><th>Extensión</th></tr></thead>
+        <tbody>
+          <tr><td>Zona 1</td><td>San Marcelino · Costa del Sol · Los Blancos · El Zapote · La Puntilla</td><td class="km">17.8 km</td></tr>
+          <tr><td>Zona 1</td><td>El Icacal</td><td class="km">10.00 km</td></tr>
+          <tr><td>Zona 2</td><td>El Cuco · El Esterón</td><td class="km">6.30 km</td></tr>
+          <tr><td>Zona 2</td><td>Las Tunas</td><td class="km">0.60 km</td></tr>
+          <tr><td>Zona 2</td><td>Playa Metasa · El Jagüey · El Tamarindo</td><td class="km">4.26 km</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cd-media reveal-l">
+      <div class="media-frame"><img src="assets/presentacion/comp2-machine.jpg" alt="Maquinaria especializada de limpieza de playas Beach Tech"></div>
+      <div class="float-card"><span class="num" data-count="38.96" data-suffix=" km">0</span><span>de litoral con limpieza mecanizada periódica</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPONENTE 3 ===================== -->
+<section class="comp-detail" data-section="Comp. 3">
+  <div class="wrap cd-grid">
+    <div class="cd-text reveal-l">
+      <div class="cd-tag">Componente 03</div>
+      <h3>Estaciones de reciclaje en puntos estratégicos</h3>
+      <p class="desc">Diseñadas para facilitar la separación y disposición adecuada de residuos, reduciendo la contaminación de playas y cuerpos de agua.</p>
+      <ul class="feat-list">
+        <li><div class="ic-sm"><img src="assets/presentacion/icons/recycle.png" alt=""></div><div><b>Separación por categorías</b><span>Diseñadas para facilitar la clasificación de residuos.</span></div></li>
+        <li><div class="ic-sm"><img src="assets/presentacion/icons/checkcircle.png" alt=""></div><div><b>Disposición adecuada</b><span>Reducen la cantidad de desechos que contaminan playa y cuerpos de agua.</span></div></li>
+        <li><div class="ic-sm"><img src="assets/presentacion/icons/mappin.png" alt=""></div><div><b>Ubicación de alta afluencia</b><span>Accesos principales, zonas recreativas y otros puntos de interés.</span></div></li>
+        <li><div class="ic-sm"><img src="assets/presentacion/icons/flag.png" alt=""></div><div><b>Señalización visible</b><span>Contarán con identificación clara para su correcto uso.</span></div></li>
+      </ul>
+    </div>
+    <div class="cd-media reveal-r">
+      <div class="media-frame"><img src="assets/presentacion/comp3-bins.jpg" alt="Estación de reciclaje ASA en zona costera"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPONENTE 4 ===================== -->
+<section class="comp-detail alt" data-section="Comp. 4">
+  <div class="wrap cd-grid reverse">
+    <div class="cd-text reveal-r">
+      <div class="cd-tag">Componente 04</div>
+      <h3>Dispensadores de agua potable</h3>
+      <p class="desc">Instalación en lugares concurridos y vigilados, con red de suministro de agua, electricidad o paneles solares, permisos de instalación y condiciones para su mantenimiento.</p>
+      <p class="desc" style="margin-top:-16px;font-style:italic;color:var(--teal);font-weight:600;">"Agua potable gratuita — cuidamos el agua, cuidamos la vida."</p>
+      <div class="models-row">
+        <div class="model-pill"><div class="dot"></div><b>Modelo 1</b><span>Concreto armado</span></div>
+        <div class="model-pill"><div class="dot"></div><b>Modelo 2</b><span>Acero inoxidable</span></div>
+        <div class="model-pill"><div class="dot"></div><b>Modelo 3</b><span>Fibra de vidrio</span></div>
+      </div>
+    </div>
+    <div class="cd-media reveal-l">
+      <div class="media-frame"><img src="assets/presentacion/comp4-hero.jpg" alt="Dispensador de agua potable ASA en playa"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOPORTE ===================== -->
+<section id="soporte" data-section="Soporte">
+  <div class="wrap support-grid">
+    <div class="reveal-l">
+      <div class="eyebrow">Soporte a la implementación</div>
+      <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);color:var(--navy);font-weight:600;margin:0 0 16px;">Estructura operativa del proyecto</h2>
+      <div class="media-frame" style="aspect-ratio:4/5;">
+        <img src="assets/presentacion/support-worker.jpg" alt="Personal técnico ASA instalando infraestructura costera">
+      </div>
+    </div>
+    <div class="reveal-r support-list stagger">
+      <div class="support-item reveal" style="--i:0"><div class="ic-sm"><img src="assets/presentacion/icons/users.png" alt=""></div><h4>Personal técnico y operativo</h4><p>Para la gestión de limpieza y la instalación de estaciones de reciclaje y dispensadores.</p></div>
+      <div class="support-item reveal" style="--i:1"><div class="ic-sm"><img src="assets/presentacion/icons/eye.png" alt=""></div><h4>Vigilancia, alerta y respuesta</h4><p>Articulación de actores clave con presencia permanente en playas para reportar acumulación de residuos.</p></div>
+      <div class="support-item reveal" style="--i:2"><div class="ic-sm"><img src="assets/presentacion/icons/filetext.png" alt=""></div><h4>Permisos y coordinación institucional</h4><p>Alcaldías, ANDA, MARN, comités de turismo, ADESCOS y demás actores según corresponda.</p></div>
+      <div class="support-item reveal" style="--i:3"><div class="ic-sm"><img src="assets/presentacion/icons/buildings.png" alt=""></div><h4>Centro operativo logístico</h4><p>Oficina y hospedaje para personal técnico, además de resguardo de insumos y equipo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BUENAS PRACTICAS ===================== -->
+<section id="practicas" data-section="Prácticas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Buenas prácticas</div>
+      <h2>Lineamientos para prevención de perturbación ambiental</h2>
+      <p>Cinco reglas operativas que guían cada intervención en el litoral.</p>
+    </div>
+    <div class="practice-strip">
+      <div class="practice-row reveal"><div class="ic-sm"><img src="assets/presentacion/icons/clock.png" alt=""></div><h4>Horario de limpiezas</h4><p>La limpieza mecánica se realiza entre la línea de marea alta y el mar, exclusivamente en horas diurnas.</p></div>
+      <div class="practice-row reveal"><div class="ic-sm"><img src="assets/presentacion/icons/recycle.png" alt=""></div><h4>Gestión de residuos sólidos</h4><p>Todo material recolectado se retira con disposición final conforme a la normativa ambiental vigente.</p></div>
+      <div class="practice-row reveal"><div class="ic-sm"><img src="assets/presentacion/icons/pawprint.png" alt=""></div><h4>Excavación del equipo</h4><p>El equipo penetra máximo 30 cm en la arena, evitando dañar nidos de tortuga marina enterrados.</p></div>
+      <div class="practice-row reveal"><div class="ic-sm"><img src="assets/presentacion/icons/gradcap.png" alt=""></div><h4>Capacitación del personal</h4><p>Formación continua en conservación de biodiversidad para prevenir impactos ambientales.</p></div>
+      <div class="practice-row reveal"><div class="ic-sm"><img src="assets/presentacion/icons/leaf.png" alt=""></div><h4>Consideración con la biodiversidad</h4><p>Si se detecta flora o fauna durante las labores, se toman medidas para evitar dañarla.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOJA DE RUTA ===================== -->
+<section id="ruta" data-section="Ruta">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Hoja de ruta</div>
+      <h2>Cronograma de arranque por componente</h2>
+      <p>Fechas de inicio programadas; sujetas a coordinación institucional y disponibilidad de insumos.</p>
+    </div>
+    <div class="timeline">
+      <div class="fill" id="timelineFill"></div>
+      <div class="t-row">
+        <div class="t-item"><div class="node"><img src="assets/presentacion/icons/drop.png" alt=""></div><div class="date">Oct 2026</div><h4>Limpieza de cuerpos de agua</h4><p>Inicio de operaciones en esteros de ambas zonas.</p></div>
+        <div class="t-item"><div class="node"><img src="assets/presentacion/icons/truck.png" alt=""></div><div class="date">Dic 2026</div><h4>Limpieza mecanizada de playas</h4><p>Despliegue de maquinaria especializada por tramos.</p></div>
+        <div class="t-item"><div class="node"><img src="assets/presentacion/icons/recycle.png" alt=""></div><div class="date">Dic 2026 – Ene 2027</div><h4>Estaciones de reciclaje</h4><p>Instalación en puntos de alta afluencia.</p></div>
+        <div class="t-item"><div class="node"><img src="assets/presentacion/icons/bottle.png" alt=""></div><div class="date">Ene 2027</div><h4>Dispensadores de agua potable</h4><p>Puesta en marcha de los tres modelos.</p></div>
+      </div>
+    </div>
+    <div class="ruta-note reveal">Fechas de inicio programadas; sujetas a coordinación institucional y disponibilidad de insumos.</div>
+  </div>
+</section>
+
+<!-- ===================== CIERRE ===================== -->
+<section id="cierre" data-section="Cierre">
+  <div class="bgimg"><img src="assets/presentacion/closing-machine.jpg" alt=""></div>
+  <div class="inner">
+    <div class="eyebrow">Autoridad Salvadoreña del Agua</div>
+    <h2 class="reveal-scale in">Gracias</h2>
+    <p class="grand-tag">Cuidamos el agua, cuidamos la vida.</p>
+    <div class="logo-lockup">
+      <div class="chip"><img src="assets/presentacion/logo.png" alt="ASA"></div>
+      <div class="divider"></div>
+      <div class="gov"><b>Gobierno de El Salvador</b>Autoridad Salvadoreña del Agua</div>
+    </div>
+  </div>
+  <footer>Gestión Sostenible de Playas y Ecosistemas Costeros · Proyecto 2026–2027</footer>
+</section>
+
+<script>
+(function(){
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = pct + '%';
+  }, {passive:true});
+
+  // Dot navigation
+  const sections = Array.from(document.querySelectorAll('[data-section]'));
+  const dotnav = document.getElementById('dotnav');
+  sections.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.title = s.dataset.section;
+    b.addEventListener('click', () => s.scrollIntoView({behavior:'smooth'}));
+    dotnav.appendChild(b);
+  });
+  const dots = Array.from(dotnav.children);
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      const idx = sections.indexOf(e.target);
+      if (e.isIntersecting) {
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[idx]) dots[idx].classList.add('active');
+      }
+    });
+  }, {threshold:0.5});
+  sections.forEach(s => io.observe(s));
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal, .reveal-l, .reveal-r, .reveal-scale');
+  const rio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        rio.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.16, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => rio.observe(el));
+
+  // Count-up numbers
+  function animateCount(el){
+    const target = parseFloat(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const isFloat = target % 1 !== 0;
+    const dur = 1400;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min(1, (now - start)/dur);
+      const eased = 1 - Math.pow(1-p, 3);
+      const val = target * eased;
+      el.textContent = (isFloat ? val.toFixed(2) : Math.round(val)) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const counters = document.querySelectorAll('[data-count]');
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { animateCount(e.target); cio.unobserve(e.target); }
+    });
+  }, {threshold:0.6});
+  counters.forEach(c => cio.observe(c));
+
+  // Timeline fill + node activation
+  const timelineSection = document.getElementById('ruta');
+  const fill = document.getElementById('timelineFill');
+  const items = document.querySelectorAll('.t-item');
+  const tio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        fill.style.width = '100%';
+        items.forEach((it, i) => setTimeout(() => it.classList.add('on'), 300 + i*260));
+        tio.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.35});
+  if (timelineSection) tio.observe(timelineSection);
+
+  // Floating particles in hero
+  const pWrap = document.getElementById('particles');
+  const n = window.innerWidth < 700 ? 14 : 26;
+  for (let i=0;i<n;i++){
+    const s = document.createElement('span');
+    const size = 3 + Math.random()*7;
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = Math.random()*100+'%';
+    s.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    s.style.animationDuration = (9 + Math.random()*10)+'s';
+    s.style.animationDelay = (Math.random()*10)+'s';
+    pWrap.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
