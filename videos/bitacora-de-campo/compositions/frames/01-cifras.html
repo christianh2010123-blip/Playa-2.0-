@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<link rel="stylesheet" href="../../vendor/fonts.css" />
+<script src="../../vendor/gsap.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
+  body { font-family:'Inter', sans-serif; color:#172B2F; }
+  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.16em; text-transform:uppercase; }
+  .num { font-family:'Fraunces', serif; font-weight:600; line-height:0.9; color:#172B2F; }
+  .accent { color:#168FC5; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cifras" data-start="0" data-duration="5" data-width="1920" data-height="1080"
+     style="position:relative; width:1920px; height:1080px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px;">
+
+  <div class="num" style="font-size:340px;">53</div>
+  <div class="mono" style="font-size:26px; color:#526568;">puntos relevados</div>
+
+  <div class="num accent" style="font-size:180px; margin-top:40px;">3</div>
+  <div class="mono" style="font-size:26px; color:#526568;">departamentos</div>
+
+  <div class="mono" style="position:absolute; bottom:90px; font-size:22px; color:#168FC5;">
+    &mdash; una costa por cuidar &mdash;
+  </div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines["cifras"] = tl;
+</script>
+</body>
+</html>

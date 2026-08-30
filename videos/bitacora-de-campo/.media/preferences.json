@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "preferences": {
+    "destination": {
+      "value": "youtube",
+      "confirmed_in": [
+        "bitacora-de-campo"
+      ],
+      "updated_at": "2026-08-30T14:04:51.708Z"
+    },
+    "aspect": {
+      "value": "1920x1080",
+      "confirmed_in": [
+        "bitacora-de-campo"
+      ],
+      "updated_at": "2026-08-30T14:04:51.759Z"
+    },
+    "language": {
+      "value": "es",
+      "confirmed_in": [
+        "bitacora-de-campo"
+      ],
+      "updated_at": "2026-08-30T14:04:51.812Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "bitacora-de-campo"
+      ],
+      "updated_at": "2026-08-30T14:04:51.864Z"
+    },
+    "storyboard": {
+      "value": "yes",
+      "confirmed_in": [
+        "bitacora-de-campo"
+      ],
+      "updated_at": "2026-08-30T14:04:51.913Z"
+    },
+    "style_preset.product-launch-video": {
+      "value": "cobalt-grid",
+      "confirmed_in": [
+        "bitacora-de-campo"
+      ],
+      "updated_at": "2026-08-30T14:19:21.193Z"
+    }
+  },
+  "sightings": {}
+}

@@ -1,0 +1,195 @@
+<template data-composition-id="07-marca">
+<style>
+  #root {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    container-type: size;
+    font-family: 'Inter', sans-serif;
+    color: #172B2F;
+  }
+
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-italic.woff2') format('woff2');
+    font-weight: 600;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/inter-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  #root .clip { position: absolute; inset: 0; }
+
+  /* ---- full-bleed ground: paper + permanent graph-paper grid + hairlines ---- */
+  #root .ground {
+    background-color: #F7F8F6;
+    background-image: linear-gradient(rgba(22,143,197,0.10) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(22,143,197,0.10) 1px, transparent 1px);
+    background-size: 2cqw 2cqw, 2cqw 2cqw;
+  }
+  #root .hairline {
+    position: absolute;
+    left: 4cqw;
+    right: 4cqw;
+    height: 0.12cqw;
+    background: #172B2F;
+  }
+  #root .hairline--top { top: 3cqw; }
+  #root .hairline--bottom { bottom: 3cqw; }
+
+  /* ---- lockup ---- */
+  #root .lockup {
+    position: absolute;
+    left: 50%;
+    top: 445px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 42px;
+  }
+  #root .lockup-logo-wrap {
+    width: 660px;
+    line-height: 0;
+  }
+  #root .lockup-logo-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #root .lockup-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    color: #172B2F;
+    white-space: nowrap;
+  }
+  #root .lockup-title .word {
+    display: inline-block;
+    opacity: 0;
+  }
+  #root .lockup-title .word + .word { margin-left: 0.32em; }
+
+  #root .lockup-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    color: #168FC5;
+    white-space: nowrap;
+  }
+  #root .lockup-subtitle .word {
+    display: inline-block;
+    opacity: 0;
+  }
+  #root .lockup-subtitle .word + .word { margin-left: 0.3em; }
+</style>
+
+<div id="root" data-composition-id="07-marca">
+  <div class="clip ground" data-start="0" data-duration="5.376" data-track-index="0"></div>
+  <div class="clip hairline hairline--top" data-start="0" data-duration="5.376" data-track-index="0"></div>
+  <div class="clip hairline hairline--bottom" data-start="0" data-duration="5.376" data-track-index="0"></div>
+
+  <div class="clip" data-start="0" data-duration="5.376" data-track-index="1">
+    <div class="lockup" id="marca-lockup">
+      <div class="lockup-logo-wrap" id="marca-logo-wrap">
+        <img src="assets/asa-logo.png" alt="ASA" id="marca-logo" />
+      </div>
+      <div class="lockup-title" id="marca-title">
+        <span class="word">Bitácora</span><span class="word">de</span><span class="word">Campo</span>
+      </div>
+      <div class="lockup-subtitle" id="marca-subtitle">
+        <span class="word">componente</span><span class="word">2</span><span class="word">·</span><span class="word">estaciones</span><span class="word">de</span><span class="word">reciclaje</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/gsap.min.js"></script>
+<script>
+(() => {
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines["07-marca"] = tl;
+
+  const logoWrap = document.getElementById('marca-logo-wrap');
+  const titleWords = document.querySelectorAll('#marca-title .word');
+  const subtitleWords = document.querySelectorAll('#marca-subtitle .word');
+
+  // Scene 1 (0.0-2.0s): the real lockup settles in dead-center — a clean
+  // fade + scale power3 settle stands in for "assemble" (it's a real raster mark).
+  gsap.set(logoWrap, { opacity: 0, scale: 0.86, transformOrigin: '50% 50%' });
+  tl.fromTo(
+    logoWrap,
+    { opacity: 0, scale: 0.86 },
+    { opacity: 1, scale: 1, duration: 0.85, ease: 'power3.out' },
+    0.12
+  );
+
+  // Scene 2 (2.0-4.0s): "Bitácora de Campo" per-word stagger beneath the logo,
+  // landing on the VO's "Bitácora de Campo" cue.
+  gsap.set(titleWords, { opacity: 0, y: 18 });
+  tl.to(
+    titleWords,
+    { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out', stagger: 0.14 },
+    2.0
+  );
+
+  // Scene 3 (4.0-5.376s): mono subtitle staggers in last as the VO closes
+  // "componente de estaciones de reciclaje"; the full lockup then holds —
+  // the video's final read.
+  gsap.set(subtitleWords, { opacity: 0, y: 12 });
+  tl.to(
+    subtitleWords,
+    { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', stagger: 0.06 },
+    4.0
+  );
+
+  // Held close: subtle bounded jitter on the logo only (sine-wave-loop,
+  // low amplitude) so the final hold reads alive, not dead — never a
+  // repeat/yoyo loop, driven by the same seek-safe clock.
+  const IDLE_START = 4.55;
+  const IDLE_DUR = 5.376 - IDLE_START; // ~0.83s
+  const CYCLES = 0.6;
+  const phase = { p: 0 };
+  tl.to(
+    phase,
+    {
+      p: Math.PI * 2 * CYCLES,
+      duration: IDLE_DUR,
+      ease: 'none',
+      onUpdate: () => {
+        const s = Math.sin(phase.p);
+        logoWrap.style.transform = `translateY(${s * 2.2}px) scale(${1 + s * 0.01})`;
+      },
+    },
+    IDLE_START
+  );
+})();
+</script>
+</template>

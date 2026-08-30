@@ -1,0 +1,28 @@
+[div] Gestión sostenible de playas y ecosistemas costeros
+[div] Componente 2 — Levantamiento de campo
+[h1] Bitácora de propuestas para
+[em] estaciones de reciclaje
+[p] Consolidado de los puntos relevados y las ubicaciones propuestas en las jornadas de campo del 16, 23 y 28 de julio, en la franja costera de los departamentos de La Paz, San Miguel y La Unión.
+[div] Puntos totales
+[div] Puntos relevados
+[div] Playas cubiertas
+[div] Departamentos
+[span] 53 puntos totales · 52 puntos relevados
+[span] Fotografía + mapa por sitio
+[button] Todas las zonas
+[button] Oriente
+[button] La Paz
+[div] Mapa
+[h2] Puntos de levantamiento georreferenciados
+[p] Cada marcador corresponde a un punto de coordenadas tomado durante las visitas de campo. El color indica la zona de influencia de playa.
+[div] Cobertura
+[h2] Puntos por zona de influencia
+[div] Propuestas — 53 sitios
+[h2] Ubicaciones propuestas para estación de reciclaje
+[p] Cada propuesta conserva su evidencia visual de campo: fotografía del sitio y mapa de ubicación. La selección considera acceso público, afluencia peatonal y utilidad prevista para el punto de acopio.
+[div] Datos crudos
+[h2] Tabla de coordenadas del levantamiento
+[button] ▸ Mostrar tabla completa de coordenadas (52 puntos)
+[span] Fuente: informe de visita de campo, componente de estaciones de reciclaje.
+[span] 53 puntos totales · 52 puntos relevados · 10 playas · 3 departamentos
+[button] Cerrar ×

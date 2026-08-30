@@ -1,0 +1,139 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "Fraunces",
+      "fontSize": "64px",
+      "fontWeight": "600",
+      "lineHeight": "65.92px",
+      "letterSpacing": "normal",
+      "color": "#172B2F",
+      "sampleText": "Bitácora de propuestas para estaciones de reciclaje"
+    },
+    {
+      "role": "heading",
+      "fontFamily": "Fraunces",
+      "fontSize": "34px",
+      "fontWeight": "600",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "#172B2F",
+      "sampleText": "Puntos de levantamiento georreferenciados"
+    },
+    {
+      "role": "body",
+      "fontFamily": "Inter",
+      "fontSize": "16.5px",
+      "fontWeight": "400",
+      "lineHeight": "26.4px",
+      "letterSpacing": "normal",
+      "color": "#687A7D",
+      "sampleText": "Consolidado de los puntos relevados y las ubicaciones propue"
+    },
+    {
+      "role": "label",
+      "fontFamily": "JetBrains Mono",
+      "fontSize": "11px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "1.32px",
+      "color": "#168FC5",
+      "sampleText": "Mapa"
+    }
+  ],
+  "spacing": {
+    "observed": [
+      1,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      32,
+      64,
+      115
+    ],
+    "baseUnit": 8
+  },
+  "radius": [],
+  "shadows": [],
+  "buttons": [
+    {
+      "label": "Todas las zonas",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#168FC5",
+      "padding": "9px 16px",
+      "borderRadius": "0px",
+      "border": "1px solid rgb(22, 143, 197)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "600",
+      "height": "34px"
+    },
+    {
+      "label": "Oriente",
+      "background": "#FFFFFF",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#7B8A8D",
+      "padding": "9px 16px",
+      "borderRadius": "0px",
+      "border": "1px solid rgb(217, 226, 224)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "height": "34px"
+    },
+    {
+      "label": "▸ Mostrar tabla completa de coordenadas ",
+      "background": "transparent",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#25766D",
+      "padding": "9px 16px",
+      "borderRadius": "0px",
+      "border": "1px solid rgb(47, 143, 131)",
+      "boxShadow": "none",
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "height": "35px"
+    }
+  ],
+  "cards": [],
+  "nav": null,
+  "chips": [],
+  "statCells": [
+    {
+      "background": "#FFFFFF",
+      "borderRadius": "0px",
+      "border": "0px none rgb(217, 226, 224)",
+      "boxShadow": "none",
+      "numberFontSize": "32px",
+      "numberFontWeight": "600",
+      "numberColor": "#168FC5"
+    }
+  ],
+  "tabs": [],
+  "backgrounds": [
+    {
+      "value": "linear-gradient(rgba(216, 201, 163, 0.18) 1px, rgba(0, 0, 0, 0) 1px), linear-gradient(90deg, rgba(216, 201, 163, 0.18) 1px, rgba(0, 0, 0, 0) 1px)",
+      "area": 1508730
+    }
+  ],
+  "glass": [
+    {
+      "backdropFilter": "blur(10px)",
+      "background": "rgb(247, 248, 246)",
+      "border": "",
+      "borderRadius": "0px",
+      "boxShadow": "",
+      "area": 122880
+    }
+  ]
+}

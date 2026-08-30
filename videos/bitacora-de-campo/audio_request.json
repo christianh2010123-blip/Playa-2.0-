@@ -1,0 +1,25 @@
+{
+  "lines": [
+    {
+      "id": "01",
+      "sfx": [
+        "soft riser under the count-up"
+      ]
+    },
+    {
+      "id": "03",
+      "sfx": [
+        "soft paper-shuffle texture under Scene 1"
+      ]
+    },
+    {
+      "id": "04",
+      "sfx": [
+        "gentle whoosh into the map reveal"
+      ]
+    }
+  ],
+  "bgm": {
+    "mode": "none"
+  }
+}

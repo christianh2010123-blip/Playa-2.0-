@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<link rel="stylesheet" href="../../vendor/fonts.css" />
+<script src="../../vendor/gsap.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
+  body { font-family:'Inter', sans-serif; color:#172B2F; }
+  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.14em; text-transform:uppercase; }
+  .display { font-family:'Fraunces', serif; font-weight:600; }
+  .grid { position:absolute; top:260px; left:120px; right:120px; bottom:120px; display:grid; grid-template-columns:repeat(4, 1fr); grid-template-rows:repeat(2, 1fr); gap:28px; }
+  .card { border:2px dashed #168FC5; background:rgba(22,143,197,0.06); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; font-family:'JetBrains Mono', monospace; font-size:16px; color:#526568; text-align:center; padding:12px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="evidencia" data-start="0" data-duration="8" data-width="1920" data-height="1080"
+     style="position:relative; width:1920px; height:1080px;">
+
+  <div class="mono" style="position:absolute; top:64px; left:120px; font-size:24px; color:#168FC5;">evidencia por sitio</div>
+  <div class="display" style="position:absolute; top:100px; left:120px; font-size:52px;">Foto + mapa, por propuesta</div>
+  <div class="mono" style="position:absolute; top:110px; right:120px; font-size:26px; color:#E4572E;">53 sitios</div>
+
+  <div class="grid">
+    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
+    <div class="card">[foto sitio]<br/>[mapa]<br/>la paz</div>
+    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
+    <div class="card">[foto sitio]<br/>[mapa]<br/>la paz</div>
+    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
+    <div class="card">[foto sitio]<br/>[mapa]<br/>la paz</div>
+    <div class="card">[foto sitio]<br/>[mapa]<br/>oriente</div>
+    <div class="card">+ 46 m&aacute;s&hellip;</div>
+  </div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines["evidencia"] = tl;
+</script>
+</body>
+</html>

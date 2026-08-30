@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<link rel="stylesheet" href="../../vendor/fonts.css" />
+<script src="../../vendor/gsap.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
+  body { font-family:'Inter', sans-serif; color:#172B2F; }
+  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.14em; text-transform:uppercase; }
+  .display { font-family:'Fraunces', serif; font-weight:600; }
+  .map-wire { position:absolute; border:2px dashed #168FC5; background:rgba(22,143,197,0.05); }
+  .pin { position:absolute; width:18px; height:18px; border-radius:50%; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="mapa" data-start="0" data-duration="8" data-width="1920" data-height="1080"
+     style="position:relative; width:1920px; height:1080px;">
+
+  <div class="mono" style="position:absolute; top:64px; left:120px; font-size:24px; color:#168FC5;">mapa georreferenciado</div>
+  <div class="display" style="position:absolute; top:100px; left:120px; font-size:52px; max-width:1000px;">Cada coordenada, en su lugar</div>
+
+  <div class="map-wire" style="top:260px; left:260px; width:1400px; height:640px;"></div>
+
+  <div class="pin" style="top:320px; left:420px; background:#168FC5;"></div>
+  <div class="pin" style="top:420px; left:520px; background:#168FC5;"></div>
+  <div class="pin" style="top:520px; left:700px; background:#E4572E;"></div>
+  <div class="pin" style="top:600px; left:900px; background:#E4572E;"></div>
+  <div class="pin" style="top:400px; left:1100px; background:#2F8F83;"></div>
+  <div class="pin" style="top:500px; left:1300px; background:#2F8F83;"></div>
+  <div class="pin" style="top:700px; left:1000px; background:#168FC5;"></div>
+
+  <div class="mono" style="position:absolute; bottom:110px; left:260px; font-size:22px; color:#168FC5;">&#9679; la paz</div>
+  <div class="mono" style="position:absolute; bottom:110px; left:520px; font-size:22px; color:#E4572E;">&#9679; san miguel</div>
+  <div class="mono" style="position:absolute; bottom:110px; left:820px; font-size:22px; color:#2F8F83;">&#9679; la uni&oacute;n</div>
+</div>
+
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  window.__timelines["mapa"] = tl;
+</script>
+</body>
+</html>
