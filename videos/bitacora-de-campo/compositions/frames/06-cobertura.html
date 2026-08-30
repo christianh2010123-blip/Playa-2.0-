@@ -1,38 +1,268 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1920, height=1080" />
-<link rel="stylesheet" href="../../vendor/fonts.css" />
-<script src="../../vendor/gsap.min.js"></script>
+<template>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
-  body { font-family:'Inter', sans-serif; color:#172B2F; }
-  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.14em; text-transform:uppercase; }
-  .display { font-family:'Fraunces', serif; font-weight:600; }
-  .stat { display:flex; flex-direction:column; align-items:center; gap:10px; }
-  .stat .n { font-family:'Fraunces', serif; font-weight:600; font-size:120px; color:#172B2F; }
-  .stat .l { font-family:'JetBrains Mono', monospace; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; color:#526568; }
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  #root {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    container-type: size;
+    container-name: f06cobertura-frame;
+  }
+
+  #root .clip { position: absolute; inset: 0; }
+
+  /* --- background furniture: permanent grid + cobalt hairlines --- */
+  .f06cobertura-ground {
+    background-color: #F7F8F6;
+  }
+  .f06cobertura-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(22, 143, 197, 0.10) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(22, 143, 197, 0.10) 1px, transparent 1px);
+    background-size: 2cqw 2cqw;
+  }
+  .f06cobertura-hairline {
+    position: absolute;
+    left: 4cqw;
+    right: 4cqw;
+    height: 2px;
+    background: #168FC5;
+  }
+  .f06cobertura-hairline-top { top: 58px; }
+  .f06cobertura-hairline-bottom { top: 880px; }
+
+  /* --- content --- */
+  .f06cobertura-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 195px;
+    font-family: 'Fraunces', serif;
+    color: #172B2F;
+  }
+
+  .f06cobertura-anchor {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    width: 100%;
+    gap: 0.3em;
+  }
+  .f06cobertura-word {
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: #172B2F;
+  }
+
+  .f06cobertura-stats {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    gap: 30px;
+    margin-top: 130px;
+  }
+  .f06cobertura-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 530px;
+    gap: 16px;
+  }
+  .f06cobertura-counter-wrap {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: 100%;
+  }
+  .f06cobertura-counter {
+    font-variant-numeric: tabular-nums;
+    display: inline-block;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 150px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #172B2F;
+    transform-origin: center center;
+  }
+  .f06cobertura-suffix {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 150px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #168FC5;
+  }
+  .f06cobertura-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-size: 20px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #168FC5;
+  }
 </style>
-</head>
-<body>
-<div id="root" data-composition-id="cobertura" data-start="0" data-duration="6" data-width="1920" data-height="1080"
-     style="position:relative; width:1920px; height:1080px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:80px;">
 
-  <div class="display" style="font-size:56px; color:#168FC5;">Cobertura verificada en el terreno</div>
+<div id="root" data-composition-id="06-cobertura" data-start="0" data-duration="5.44" data-width="1920" data-height="1080">
 
-  <div style="display:flex; gap:140px;">
-    <div class="stat"><div class="n">10</div><div class="l">playas</div></div>
-    <div class="stat"><div class="n">3</div><div class="l">departamentos</div></div>
-    <div class="stat"><div class="n">52/53</div><div class="l">puntos relevados</div></div>
+  <div class="clip f06cobertura-ground" data-start="0" data-duration="5.44" data-track-index="0">
+    <div class="f06cobertura-grid"></div>
+    <div class="f06cobertura-hairline f06cobertura-hairline-top"></div>
+    <div class="f06cobertura-hairline f06cobertura-hairline-bottom"></div>
+  </div>
+
+  <div class="clip f06cobertura-content" data-start="0" data-duration="5.44" data-track-index="1">
+
+    <div class="f06cobertura-anchor">
+      <span class="f06cobertura-word">Cobertura</span>
+      <span class="f06cobertura-word">verificada</span>
+      <span class="f06cobertura-word">en</span>
+      <span class="f06cobertura-word">el</span>
+      <span class="f06cobertura-word">terreno</span>
+    </div>
+
+    <div class="f06cobertura-stats">
+      <div class="f06cobertura-stat" id="f06cobertura-stat-1">
+        <div class="f06cobertura-counter-wrap">
+          <span class="f06cobertura-counter" id="f06cobertura-counter-1">0</span>
+        </div>
+        <div class="f06cobertura-label" id="f06cobertura-label-1">playas</div>
+      </div>
+
+      <div class="f06cobertura-stat" id="f06cobertura-stat-2">
+        <div class="f06cobertura-counter-wrap">
+          <span class="f06cobertura-counter" id="f06cobertura-counter-2">0</span>
+        </div>
+        <div class="f06cobertura-label" id="f06cobertura-label-2">departamentos</div>
+      </div>
+
+      <div class="f06cobertura-stat" id="f06cobertura-stat-3">
+        <div class="f06cobertura-counter-wrap">
+          <span class="f06cobertura-counter" id="f06cobertura-counter-3">0</span><span class="f06cobertura-suffix">/53</span>
+        </div>
+        <div class="f06cobertura-label" id="f06cobertura-label-3">puntos relevados</div>
+      </div>
+    </div>
+
   </div>
 </div>
 
+<script src="assets/gsap.min.js"></script>
 <script>
+(function () {
   window.__timelines = window.__timelines || {};
-  const tl = gsap.timeline({ paused: true });
-  window.__timelines["cobertura"] = tl;
+  var tl = gsap.timeline({ paused: true });
+  window.__timelines["06-cobertura"] = tl;
+
+  // Scene 1 (0.0s–~1.0s): pinned claim, per-word settle. Nothing beneath it yet.
+  tl.fromTo(
+    ".f06cobertura-word",
+    { y: 26, opacity: 0 },
+    { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", stagger: 0.12 },
+    0.05
+  );
+
+  // Scene 2 (~1.25s–4.9s): three stats count up left-to-right, one per spoken number.
+
+  // Stat 1 — "diez playas"
+  tl.fromTo(
+    "#f06cobertura-label-1",
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+    1.25
+  );
+  var s1 = { value: 0 };
+  var counter1 = document.getElementById("f06cobertura-counter-1");
+  tl.to(
+    s1,
+    {
+      value: 10,
+      duration: 0.9,
+      ease: "power2.out",
+      onUpdate: function () {
+        counter1.textContent = Math.round(s1.value).toLocaleString();
+      },
+    },
+    1.35
+  );
+  tl.fromTo("#f06cobertura-counter-1", { scale: 0.55 }, { scale: 1, duration: 0.9, ease: "power2.out" }, 1.35);
+
+  // Stat 2 — "tres departamentos"
+  tl.fromTo(
+    "#f06cobertura-label-2",
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+    2.35
+  );
+  var s2 = { value: 0 };
+  var counter2 = document.getElementById("f06cobertura-counter-2");
+  tl.to(
+    s2,
+    {
+      value: 3,
+      duration: 0.9,
+      ease: "power2.out",
+      onUpdate: function () {
+        counter2.textContent = Math.round(s2.value).toLocaleString();
+      },
+    },
+    2.45
+  );
+  tl.fromTo("#f06cobertura-counter-2", { scale: 0.55 }, { scale: 1, duration: 0.9, ease: "power2.out" }, 2.45);
+
+  // Stat 3 — "cincuenta y dos de cincuenta y tres puntos" (least complete, most newsworthy)
+  tl.fromTo(
+    "#f06cobertura-label-3",
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" },
+    3.45
+  );
+  var s3 = { value: 0 };
+  var counter3 = document.getElementById("f06cobertura-counter-3");
+  tl.to(
+    s3,
+    {
+      value: 52,
+      duration: 1.0,
+      ease: "power2.out",
+      onUpdate: function () {
+        counter3.textContent = Math.round(s3.value).toLocaleString();
+      },
+    },
+    3.55
+  );
+  tl.fromTo("#f06cobertura-counter-3", { scale: 0.55 }, { scale: 1, duration: 1.0, ease: "power2.out" }, 3.55);
+  tl.fromTo(
+    ".f06cobertura-suffix",
+    { opacity: 0, y: 20 },
+    { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" },
+    4.55
+  );
+
+  // Scene 3 (~4.95s–5.44s): all three hold settled; subtle jitter on the 52/53 stat only.
+  tl.to("#f06cobertura-stat-3", { x: 4, duration: 0.08, ease: "power1.inOut" }, 4.95)
+    .to("#f06cobertura-stat-3", { x: -3, duration: 0.08, ease: "power1.inOut" }, 5.03)
+    .to("#f06cobertura-stat-3", { x: 2, duration: 0.07, ease: "power1.inOut" }, 5.11)
+    .to("#f06cobertura-stat-3", { x: 0, duration: 0.08, ease: "power1.inOut" }, 5.19);
+})();
 </script>
-</body>
-</html>
+</template>

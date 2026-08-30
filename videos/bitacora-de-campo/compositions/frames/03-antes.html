@@ -1,43 +1,229 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=1920, height=1080" />
-<link rel="stylesheet" href="../../vendor/fonts.css" />
-<script src="../../vendor/gsap.min.js"></script>
+<template>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1920px; height:1080px; overflow:hidden; background:#F7F8F6; }
-  body { font-family:'Inter', sans-serif; color:#172B2F; }
-  .mono { font-family:'JetBrains Mono', monospace; letter-spacing:0.1em; }
-  .display { font-family:'Fraunces', serif; font-weight:600; }
-  .card { position:absolute; border:2px dashed #168FC5; background:rgba(22,143,197,0.06); display:flex; align-items:center; justify-content:center; text-align:center; color:#526568; font-family:'JetBrains Mono', monospace; font-size:20px; padding:16px; }
+  #root {
+    --paper: #F7F8F6;
+    --paper-2: #D8C9A3;
+    --ink: #172B2F;
+    --ink-soft: #168FC5;
+    --grid: rgba(22, 143, 197, 0.10);
+    --ink-faint: rgba(22, 143, 197, 0.18);
+  }
+
+  @font-face {
+    font-family: 'Inter';
+    src: url('assets/fonts/inter-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Fraunces';
+    src: url('assets/fonts/fraunces-latin-ext-600-italic.woff2') format('woff2');
+    font-weight: 600;
+    font-style: italic;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'JetBrains Mono';
+    src: url('assets/fonts/jetbrains-mono-latin-ext-600-normal.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: block;
+  }
+
+  #root * { box-sizing: border-box; }
+
+  #root .clip { position: absolute; }
+
+  /* ---- full-bleed ground: paper + graph grid + hairlines (frame furniture) ---- */
+  .f03antes-bg-layer { inset: 0; width: 1920px; height: 1080px; }
+  .f03antes-bg-fill {
+    position: absolute; inset: 0;
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+  .f03antes-hairline {
+    position: absolute; left: 80px; right: 80px; height: 2px; background: var(--ink);
+  }
+  .f03antes-hairline-top { top: 56px; }
+  .f03antes-hairline-bottom { bottom: 56px; }
+
+  /* ---- Scene 1: eyebrow + headline ---- */
+  .f03antes-eyebrow {
+    top: 96px; left: 96px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 30px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    opacity: 0;
+  }
+  .f03antes-headline {
+    top: 88px; right: 96px; width: 660px;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 66px;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-align: right;
+    color: var(--ink-soft);
+    opacity: 0;
+  }
+
+  /* ---- Scene 2: scattered photo cards ---- */
+  .f03antes-photo-wrap {
+    left: 80px; top: 480px; width: 760px; height: 380px;
+    display: grid; place-items: center;
+  }
+  .f03antes-card {
+    position: absolute; top: 50%; left: 50%;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    will-change: transform;
+  }
+  .f03antes-card-fold {
+    position: absolute; top: -2px; right: -2px; width: 36px; height: 36px;
+    background: var(--grid);
+    border-left: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+  }
+  .f03antes-card-tag {
+    position: absolute; left: -2px; bottom: -2px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 6px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  /* ---- Scene 2: loose coordinate strings ---- */
+  .f03antes-coords { inset: 0; }
+  .f03antes-coord {
+    position: absolute;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    opacity: 0;
+  }
+  .f03antes-coord-1 { top: 400px; right: 220px; }
+  .f03antes-coord-2 { top: 520px; right: 420px; }
+  .f03antes-coord-3 { top: 640px; right: 160px; }
+  .f03antes-coord-mid { transform: scale(0.95); }
+
+  /* ---- Scene 3: closing line ---- */
+  .f03antes-closer {
+    left: 0; right: 0; bottom: 220px;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-style: italic;
+    font-size: 44px;
+    letter-spacing: -0.005em;
+    color: var(--ink-soft);
+    opacity: 0;
+  }
 </style>
-</head>
-<body>
-<div id="root" data-composition-id="antes" data-start="0" data-duration="6" data-width="1920" data-height="1080"
-     style="position:relative; width:1920px; height:1080px;">
 
-  <div class="mono" style="position:absolute; top:80px; left:120px; font-size:26px; color:#168FC5; letter-spacing:0.16em; text-transform:uppercase;">antes</div>
+<div id="root" data-composition-id="03-antes" style="position:relative; width:1920px; height:1080px; overflow:hidden; font-family:'Inter',sans-serif; color:#172B2F;">
 
-  <div class="display" style="position:absolute; top:60px; right:120px; font-size:44px; max-width:700px; text-align:right;">coordenadas sueltas</div>
-
-  <div class="card" style="top:260px; left:140px; width:420px; height:220px;">[foto sin ordenar 1]</div>
-  <div class="card" style="top:520px; left:260px; width:360px; height:200px;">[foto sin ordenar 2]</div>
-
-  <div class="mono" style="position:absolute; top:300px; right:200px; font-size:22px; color:#526568;">13.4821, -88.9012</div>
-  <div class="mono" style="position:absolute; top:400px; right:400px; font-size:22px; color:#526568;">13.3311, -88.4790</div>
-  <div class="mono" style="position:absolute; top:520px; right:180px; font-size:22px; color:#526568;">13.2990, -87.8433</div>
-
-  <div class="display" style="position:absolute; bottom:120px; left:0; right:0; text-align:center; font-size:40px; font-style:italic; color:#168FC5;">
-    16 &middot; 23 &middot; 28 julio &mdash; sin cruzar entre s&iacute;
+  <div class="clip f03antes-bg-layer" data-start="0" data-duration="5.269" data-track-index="0">
+    <div class="f03antes-bg-fill"></div>
+    <div class="f03antes-hairline f03antes-hairline-top"></div>
+    <div class="f03antes-hairline f03antes-hairline-bottom"></div>
   </div>
+
+  <div class="clip f03antes-eyebrow" data-start="0" data-duration="5.269" data-track-index="1">ANTES</div>
+
+  <div class="clip f03antes-headline" data-start="0" data-duration="5.269" data-track-index="1">coordenadas sueltas</div>
+
+  <div class="clip f03antes-photo-wrap" data-start="1.5" data-duration="3.769" data-track-index="2">
+    <div class="f03antes-card" data-target-x="-170" data-target-y="-45" data-rot="-7" data-scale="1" data-opacity="1"
+         style="width:300px; height:210px;">
+      <div class="f03antes-card-fold"></div>
+      <div class="f03antes-card-tag">sin catalogar</div>
+    </div>
+    <div class="f03antes-card" data-target-x="90" data-target-y="65" data-rot="5" data-scale="0.86" data-opacity="0.72"
+         style="width:260px; height:190px;">
+      <div class="f03antes-card-fold"></div>
+      <div class="f03antes-card-tag">sin catalogar</div>
+    </div>
+  </div>
+
+  <div class="clip f03antes-coords" data-start="1.5" data-duration="3.769" data-track-index="2">
+    <div class="f03antes-coord f03antes-coord-1 f03antes-coord-mid" data-final-opacity="0.85">13.4821, -88.9012</div>
+    <div class="f03antes-coord f03antes-coord-2" data-final-opacity="1">13.3311, -88.4790</div>
+    <div class="f03antes-coord f03antes-coord-3 f03antes-coord-mid" data-final-opacity="0.85">13.2990, -87.8433</div>
+  </div>
+
+  <div class="clip f03antes-closer" data-start="3.5" data-duration="1.769" data-track-index="3">16 &middot; 23 &middot; 28 julio &mdash; sin cruzar entre s&iacute;</div>
 </div>
 
+<script src="assets/gsap.min.js"></script>
 <script>
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
-  window.__timelines["antes"] = tl;
+  window.__timelines["03-antes"] = tl;
+
+  const root = document.querySelector('[data-composition-id="03-antes"]');
+
+  // ---- Scene 1 (0.0-1.5s): eyebrow + headline hard-cut flashes, rule-of-thirds, sparse ----
+  tl.fromTo(root.querySelector('.f03antes-eyebrow'), { opacity: 0 }, { opacity: 1, duration: 0.001 }, 0.05);
+  tl.fromTo(root.querySelector('.f03antes-headline'), { opacity: 0 }, { opacity: 1, duration: 0.001 }, 0.45);
+
+  // ---- Scene 2 (1.5-3.5s): photo cards scatter via center-outward-expansion ----
+  const EXPAND_DUR = 1.1;
+  const EXPAND_EASE = 'power3.out';
+  const ENTRY_AT = 1.5;
+  const STAGGER = 0.14;
+  root.querySelectorAll('.f03antes-card').forEach((el, i) => {
+    const tx = Number(el.dataset.targetX);
+    const ty = Number(el.dataset.targetY);
+    const rot = Number(el.dataset.rot);
+    const finalScale = Number(el.dataset.scale);
+    const finalOpacity = Number(el.dataset.opacity);
+    tl.fromTo(
+      el,
+      { xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0, scale: 0.6, opacity: 0 },
+      { x: tx, y: ty, rotation: rot, scale: finalScale, opacity: finalOpacity, duration: EXPAND_DUR, ease: EXPAND_EASE },
+      ENTRY_AT + i * STAGGER,
+    );
+  });
+
+  // ---- Scene 2: loose coordinate strings hard-cut in one by one, unaligned, layered depth ----
+  const coordTimes = [1.9, 2.35, 2.8];
+  root.querySelectorAll('.f03antes-coord').forEach((el, i) => {
+    const finalOpacity = Number(el.dataset.finalOpacity);
+    tl.fromTo(el, { opacity: 0 }, { opacity: finalOpacity, duration: 0.001 }, coordTimes[i]);
+  });
+
+  // ---- Scene 3 (3.5-5.269s): closing line hard-cuts in, frame holds on the clutter ----
+  tl.fromTo(root.querySelector('.f03antes-closer'), { opacity: 0 }, { opacity: 1, duration: 0.001 }, 3.55);
 </script>
-</body>
-</html>
+</template>
